@@ -1,0 +1,24 @@
+{
+  "id": "q-0040",
+  "subject": "Orthopaedics",
+  "topic": "Scaphoid fracture avascular necrosis",
+  "difficulty": "Very hard",
+  "stem": "A 24-year-old footballer falls on an outstretched hand and presents with tenderness in the anatomical snuffbox and pain on axial loading of the thumb. Initial wrist radiographs are normal. Because the scaphoid's blood supply enters primarily distally via the dorsal carpal branch of the radial artery, which portion of the scaphoid is at highest risk for avascular necrosis if a waist fracture is missed?",
+  "image": null,
+  "options": [
+    "Distal pole of the scaphoid",
+    "Proximal pole of the scaphoid",
+    "Scaphoid tubercle",
+    "Trapezium articulation"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "The scaphoid receives retrograde (distal-to-proximal) blood supply from the radial artery; a waist fracture disrupts flow to the proximal pole, causing avascular necrosis (Preiser disease).",
+  "why": [
+    "The distal pole and tubercle receive direct vascular supply from the palmar and dorsal branches of the radial artery and rarely undergo AVN.",
+    null,
+    "The scaphoid tubercle is well-vascularized distally and typically heals reliably with immobilization.",
+    "The trapezium articulates with the distal scaphoid and is not the site of retrograde ischaemic necrosis."
+  ],
+  "pearl": "Retrograde blood supply (distal -> proximal) puts the PROXIMAL pole at risk of AVN in Scaphoid fractures (and also in Talus neck fractures -> AVN of talar body!). Suspect scaphoid fracture with snuffbox tenderness even if initial X-ray is normal: immobilize in thumb spica and repeat X-ray/MRI."
+}

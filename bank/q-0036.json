@@ -1,0 +1,24 @@
+{
+  "id": "q-0036",
+  "subject": "Microbiology",
+  "topic": "Hepatitis B serology interpretation",
+  "difficulty": "Hard",
+  "stem": "A 29-year-old healthcare worker undergoes serological testing for Hepatitis B during an acute febrile jaundice evaluation. Results show: HBsAg negative, anti-HBs negative, IgM anti-HBc positive, and anti-HAV IgM negative. What is the most accurate interpretation of this serological profile?",
+  "image": null,
+  "options": [
+    "Immunity due to prior Hepatitis B vaccination",
+    "Acute Hepatitis B infection in the serological 'window period'",
+    "Resolved past Hepatitis B infection with lifelong immunity",
+    "Chronic Hepatitis B with high infectivity"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "Isolated IgM anti-HBc positivity with negative HBsAg and negative anti-HBs represents the 'window period' of acute Hepatitis B infection.",
+  "why": [
+    "Immunity from Hepatitis B vaccination shows isolated anti-HBs positivity with negative HBsAg and negative total/IgM anti-HBc.",
+    null,
+    "Resolved past infection shows anti-HBs positive and IgG (total) anti-HBc positive, with negative HBsAg and negative IgM anti-HBc.",
+    "Chronic Hepatitis B with high infectivity shows persistent HBsAg (>6 months), HBeAg positivity, and IgG anti-HBc."
+  ],
+  "pearl": "Window period of acute HBV = HBsAg cleared, anti-HBs not yet detectable -> ONLY IgM anti-HBc is positive! Vaccination = ONLY anti-HBs positive."
+}

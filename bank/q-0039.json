@@ -1,0 +1,24 @@
+{
+  "id": "q-0039",
+  "subject": "Ophthalmology",
+  "topic": "Central retinal artery occlusion cherry-red spot",
+  "difficulty": "Hard",
+  "stem": "A 69-year-old man with carotid atherosclerosis experiences sudden, painless, profound vision loss in his left eye (hand movements only). Examination reveals a relative afferent pupillary defect (RAPD) and a pale, oedematous retina with a bright 'cherry-red spot' at the macula. Why does the fovea appear cherry-red?",
+  "image": null,
+  "options": [
+    "Acute macular haemorrhage into the foveal pit",
+    "Intact choroidal circulation visible through the thin foveola surrounded by opacified, ischaemic inner retinal layers",
+    "Neovascularization of the foveal avascular zone",
+    "Subretinal fluid accumulation from central serous chorioretinopathy"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "In central retinal artery occlusion (CRAO), the inner retina becomes pale and oedematous, whereas the foveola lacks inner retinal layers and transmits the underlying intact choroidal blood supply as a cherry-red spot.",
+  "why": [
+    "A cherry-red spot is NOT a haemorrhage; macular haemorrhage appears dark red with obscured retinal details and is typical of CRVO ('blood and thunder' fundus) or wet AMD.",
+    null,
+    "Neovascularization is a chronic ischaemic complication (e.g., proliferative diabetic retinopathy or ocular ischaemic syndrome), not the cause of an acute cherry-red spot.",
+    "Central serous chorioretinopathy produces a localized neurosensory detachment blister without retinal whitening or RAPD."
+  ],
+  "pearl": "CRAO = Sudden painless vision loss + RAPD + pale retina + cherry-red spot (intact choroidal supply at thin fovea). Other causes of cherry-red spot: Tay-Sachs, Niemann-Pick, GM1 gangliosidosis."
+}

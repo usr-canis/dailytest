@@ -1,0 +1,24 @@
+{
+  "id": "q-0037",
+  "subject": "Forensic Medicine",
+  "topic": "Hanging vs strangulation hyoid fracture",
+  "difficulty": "Moderate",
+  "stem": "At autopsy of an adult male found with a ligature around the neck, the ligature mark is located above the level of the thyroid cartilage, runs obliquely upward toward the mastoid, and is incomplete posteriorly. Internally, there is an anteroposteriorly compressed fracture of the greater cornu of the hyoid bone with outward displacement. Which manner and mechanism of asphyxia does this represent?",
+  "image": null,
+  "options": [
+    "Homicidal manual strangulation (throttling)",
+    "Suicidal hanging",
+    "Ligature strangulation (garrotting)",
+    "Postmortem suspension"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "An oblique, incomplete ligature mark high above the thyroid cartilage with outward-displaced ('anteroposterior compression') hyoid fracture is characteristic of suicidal hanging.",
+  "why": [
+    "Manual strangulation (throttling) typically produces an INWARD-compression fracture of the greater cornu of the hyoid bone along with crescentic fingernail abrasions on the neck.",
+    null,
+    "Ligature strangulation produces a horizontal, complete ligature mark below or at the thyroid cartilage without rising obliquely toward a suspension point.",
+    "Postmortem suspension lacks vital reactions (antemortem bruising/extravasation along the ligature furrow and salivary dribbling)."
+  ],
+  "pearl": "Hanging = Oblique, incomplete mark above thyroid cartilage + Outward hyoid fracture; Manual strangulation = Inward hyoid fracture + nail marks; Ligature strangulation = Horizontal, complete mark at/below thyroid."
+}

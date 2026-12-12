@@ -1,0 +1,24 @@
+{
+  "id": "q-0038",
+  "subject": "ENT",
+  "topic": "Rinne and Weber tuning fork tests",
+  "difficulty": "Hard",
+  "stem": "A 36-year-old man complains of complete hearing loss in his right ear following a viral illness. On 512 Hz tuning fork testing, Weber's test lateralizes to the LEFT ear, and Rinne's test on the RIGHT ear shows bone conduction louder than air conduction (BC > AC). Which phenomenon explains the Rinne result on the right ear?",
+  "image": null,
+  "options": [
+    "Right-sided conductive hearing loss",
+    "False-negative Rinne due to severe right sensorineural hearing loss with transcranial sound transmission to the normal left cochlea",
+    "Bilateral otosclerosis",
+    "Right-sided serous otitis media"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "In profound unilateral sensorineural hearing loss (right), bone-conducted sound applied to the right mastoid travels across the skull and is heard by the normal left cochlea, producing a false-negative Rinne (BC > AC) while Weber lateralizes to the normal left ear.",
+  "why": [
+    "In true right-sided conductive hearing loss, Rinne is negative (BC > AC) on the right, but Weber would lateralize to the RIGHT (affected) ear, not the left.",
+    null,
+    "Bilateral otosclerosis causes conductive hearing loss, where Weber lateralizes to the worse-hearing ear.",
+    "Right serous otitis media causes conductive hearing loss, so Weber would lateralize to the right ear."
+  ],
+  "pearl": "False-negative Rinne occurs in severe unilateral SNHL: Rinne appears negative (BC > AC) on the deaf ear, but Weber lateralizes to the GOOD ear!"
+}
