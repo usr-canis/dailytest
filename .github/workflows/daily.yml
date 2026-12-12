@@ -1,0 +1,84 @@
+name: Daily NEET PG Mock Build & Deploy
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies (if lockfile present)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            echo "No package-lock.json; zero-dependency Node project."
+          fi
+
+      - name: Validate question bank
+        run: npm run validate
+
+      - name: Build daily mock test
+        run: npm run build
+
+      - name: Verify generated HTML & run tests
+        run: |
+          TODAY=$(date -u +%F)
+          test -s docs/index.html
+          test -s "docs/archive/${TODAY}.html"
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("docs/index.html", "utf8");
+            const m = html.match(/window\.__DAILY_TEST_DATA__\s*=\s*(\{[\s\S]*?\});/);
+            if (!m) { console.error("Missing __DAILY_TEST_DATA__"); process.exit(1); }
+            const data = JSON.parse(m[1]);
+            console.log("Verified generated HTML for date:", data.date, "questions:", data.questions.length);
+          '
+          npm test
+
+      - name: Commit updated docs and state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs state/used.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: daily mock $(date -u +%F)"
+            git push
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

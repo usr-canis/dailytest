@@ -1,0 +1,15 @@
+{
+  "name": "dailytest",
+  "version": "1.0.0",
+  "description": "NEET PG Daily Mock-Test Automation & Website",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "private": true
+}

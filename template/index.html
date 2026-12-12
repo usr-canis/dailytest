@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX PG // Daily NEET PG Mock</title>
+  <style>
+    :root {
+      --bg-carbon: #090a0f;
+      --bg-asphalt: #11131a;
+      --bg-pit: #181b24;
+      --bg-elevated: #202430;
+      --border-subtle: #2a2f3e;
+      --border-bright: #3c4358;
+      --f1-red: #e10600;
+      --f1-red-glow: rgba(225, 6, 0, 0.25);
+      --telemetry-cyan: #00e5ff;
+      --sector-green: #00d26a;
+      --caution-amber: #ffb800;
+      --text-primary: #f4f6fa;
+      --text-secondary: #a7b0c2;
+      --text-muted: #6f788c;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --pixel-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-carbon);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle pixel-grid racing background */
+    body {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Top racing telemetry bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      border-top: 4px solid var(--f1-red);
+      box-shadow: var(--pixel-shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pixel-flag {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      border: 2px solid var(--border-bright);
+      flex-shrink: 0;
+    }
+
+    .pixel-flag span:nth-child(odd) { background: #fff; }
+    .pixel-flag span:nth-child(even) { background: #111; }
+    .pixel-flag span:nth-child(4n+2),
+    .pixel-flag span:nth-child(4n+4) { background: #111; }
+    .pixel-flag span:nth-child(4n+1),
+    .pixel-flag span:nth-child(4n+3) { background: #fff; }
+    /* True checkerboard rows */
+    .pixel-flag span:nth-child(5),
+    .pixel-flag span:nth-child(7),
+    .pixel-flag span:nth-child(13),
+    .pixel-flag span:nth-child(15) { background: #111; }
+    .pixel-flag span:nth-child(6),
+    .pixel-flag span:nth-child(8),
+    .pixel-flag span:nth-child(14),
+    .pixel-flag span:nth-child(16) { background: #fff; }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-bright);
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .pill--accent {
+      border-color: var(--f1-red);
+      color: #ff6b66;
+    }
+
+    select.archive-select {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--bg-pit);
+      color: var(--text-primary);
+      border: 1px solid var(--border-bright);
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border: 2px solid var(--border-bright);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--telemetry-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--f1-red);
+      border-color: #ff4742;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #ff1e17;
+      border-color: #ff736e;
+    }
+
+    .btn-secondary {
+      background: var(--bg-pit);
+      border-color: var(--border-bright);
+    }
+
+    /* Card containers */
+    .panel {
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      box-shadow: var(--pixel-shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Start / Empty / Error screens */
+    .hero-title {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      max-width: 68ch;
+      margin-bottom: 20px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .rule-box {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--telemetry-cyan);
+      padding: 12px 14px;
+    }
+
+    .rule-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .rule-value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Telemetry Sector Progress Bar */
+    .telemetry-bar {
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .telemetry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      background: var(--bg-pit);
+      border: 2px solid var(--sector-green);
+      color: var(--sector-green);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .timer-box.warning {
+      border-color: var(--caution-amber);
+      color: var(--caution-amber);
+    }
+
+    .timer-box.danger {
+      border-color: var(--f1-red);
+      color: #ff5b56;
+      animation: pulse-danger 0.8s infinite alternate;
+    }
+
+    @keyframes pulse-danger {
+      from { box-shadow: 0 0 0 rgba(225, 6, 0, 0); }
+      to { box-shadow: 0 0 14px var(--f1-red-glow); }
+    }
+
+    .sector-track {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 4px;
+    }
+
+    .sector-pip {
+      height: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sector-pip.done {
+      background: var(--telemetry-cyan);
+      border-color: var(--telemetry-cyan);
+    }
+
+    .sector-pip.active {
+      background: var(--f1-red);
+      border-color: #ff6b66;
+    }
+
+    .timer-bar-wrap {
+      height: 4px;
+      background: var(--bg-elevated);
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--sector-green);
+      width: 100%;
+      transition: width 0.25s linear, background-color 0.2s ease;
+    }
+
+    /* Question Panel */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-bright);
+      color: var(--telemetry-cyan);
+    }
+
+    .tag--diff-Moderate { color: var(--sector-green); border-color: rgba(0, 210, 106, 0.45); }
+    .tag--diff-Hard { color: var(--caution-amber); border-color: rgba(255, 184, 0, 0.45); }
+    .tag--diff-Very-hard { color: #ff6b66; border-color: rgba(225, 6, 0, 0.55); }
+
+    .vignette {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+    }
+
+    .q-image-wrap {
+      margin-bottom: 18px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-bright);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .q-image-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .q-image-fallback {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 18px;
+      border: 1px dashed var(--border-bright);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--bg-pit);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--border-bright);
+      background: var(--bg-elevated);
+    }
+
+    .option-btn.selected {
+      border-color: var(--telemetry-cyan);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-key {
+      background: var(--telemetry-cyan);
+      color: #090a0f;
+      border-color: var(--telemetry-cyan);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .lock-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Results Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      padding: 14px;
+    }
+
+    .kpi-card--score {
+      border-top: 3px solid var(--f1-red);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .chart-card {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+    }
+
+    .chart-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--telemetry-cyan);
+    }
+
+    /* Review Cards */
+    .review-card {
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .review-card.is-correct { border-left: 4px solid var(--sector-green); }
+    .review-card.is-wrong { border-left: 4px solid var(--f1-red); }
+    .review-card.is-unanswered { border-left: 4px solid var(--caution-amber); }
+
+    .review-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 8px;
+    }
+
+    .status-correct { background: rgba(0, 210, 106, 0.15); color: var(--sector-green); }
+    .status-wrong { background: rgba(225, 6, 0, 0.18); color: #ff6b66; }
+    .status-unanswered { background: rgba(255, 184, 0, 0.15); color: var(--caution-amber); }
+
+    .review-options {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .rev-opt {
+      padding: 10px 12px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+    }
+
+    .rev-opt.rev-correct {
+      border-color: var(--sector-green);
+      background: rgba(0, 210, 106, 0.08);
+    }
+
+    .rev-opt.rev-wrong {
+      border-color: var(--f1-red);
+      background: rgba(225, 6, 0, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      margin-left: 6px;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+    }
+
+    .badge-trap { color: var(--caution-amber); }
+    .badge-correct { color: var(--sector-green); }
+    .badge-yours { color: var(--telemetry-cyan); }
+
+    .analysis-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .analysis-box {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .analysis-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--telemetry-cyan);
+      margin-bottom: 4px;
+    }
+
+    .analysis-box.trap-box h4 { color: var(--caution-amber); }
+    .analysis-box.pearl-box h4 { color: var(--sector-green); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 10px 10px 48px; }
+      .panel { padding: 16px; }
+      .sector-track { gap: 2px; }
+      .topbar { padding: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #111111; }
+      .topbar-controls, .q-actions, .no-print { display: none !important; }
+      .panel, .review-card, .kpi-card, .chart-card, .analysis-box, .rev-opt {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #cccccc !important;
+        box-shadow: none !important;
+      }
+      .review-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="pixel-flag" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="brand-title">APEX PG // DAILY MOCK</div>
+          <div class="brand-sub" id="test-date-label">DATE: LOADING...</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span class="pill pill--accent" id="mode-pill">STANDBY</span>
+        <label for="archive-select" class="sr-only" style="position:absolute;left:-9999px;">Archive</label>
+        <select id="archive-select" class="archive-select" aria-label="Mock test archive">
+          <option value="">Archive (Loading...)</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="app-root">
+      <!-- Loading State -->
+      <section id="view-loading" class="panel">
+        <h1 class="hero-title">Initializing Telemetry...</h1>
+        <p class="hero-desc">Loading daily NEET PG mock examination payload.</p>
+      </section>
+
+      <!-- Error State -->
+      <section id="view-error" class="panel hidden">
+        <h1 class="hero-title">Telemetry Error</h1>
+        <p class="hero-desc" id="error-message">Unable to load examination data.</p>
+      </section>
+
+      <!-- Empty State -->
+      <section id="view-empty" class="panel hidden">
+        <h1 class="hero-title">No Questions Scheduled Today</h1>
+        <p class="hero-desc" id="empty-message">
+          The question bank currently has 0 questions available for today's mock test. Add validated questions to <code>bank/index.json</code> and run the daily build to populate this session.
+        </p>
+      </section>
+
+      <!-- Start / Briefing View -->
+      <section id="view-start" class="panel hidden">
+        <div class="panel-header">
+          <div>
+            <h1 class="hero-title">NEET PG Daily Grand Prix Mock</h1>
+            <p class="hero-desc" style="margin-bottom:0;">
+              High-yield clinical vignette simulation under strict examination telemetry.
+            </p>
+          </div>
+          <span class="pill" id="briefing-count-pill">15 QUESTIONS</span>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <div class="rule-label">Scoring</div>
+            <div class="rule-value">+4 / -1 / 0</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-label">Lap Timer</div>
+            <div class="rule-value">60s / Question</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-label">Navigation</div>
+            <div class="rule-value">Forward Only</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-label">Max Score</div>
+            <div class="rule-value" id="max-score-rule">60 Marks</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button id="btn-start-exam" class="btn btn-primary" type="button">Start Examination</button>
+          <button id="btn-view-saved" class="btn btn-secondary hidden" type="button">View Saved Results</button>
+        </div>
+      </section>
+
+      <!-- Active Exam View -->
+      <section id="view-exam" class="hidden">
+        <div class="telemetry-bar">
+          <div class="telemetry-top">
+            <div class="q-counter" id="q-counter">QUESTION 01 / 15</div>
+            <div class="timer-box" id="timer-box" aria-live="polite">
+              <span>LAP TIME</span>
+              <span id="timer-display">60s</span>
+            </div>
+          </div>
+          <div class="sector-track" id="sector-track" aria-label="Question progress"></div>
+          <div class="timer-bar-wrap">
+            <div class="timer-bar-fill" id="timer-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="q-meta" id="q-meta"></div>
+          <div class="vignette" id="q-vignette"></div>
+          <div class="q-image-wrap hidden" id="q-image-wrap"></div>
+          <div class="options-list" id="q-options" role="radiogroup" aria-label="Answer options"></div>
+
+          <div class="q-actions">
+            <span class="lock-note">No back navigation. Auto-submits at 00s.</span>
+            <button id="btn-next" class="btn btn-primary" type="button">Submit &amp; Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results & Review View -->
+      <section id="view-results" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h1 class="hero-title" style="margin-bottom:2px;">Post-Race Telemetry &amp; Analysis</h1>
+              <div class="brand-sub" id="results-subtitle">COMPLETED</div>
+            </div>
+            <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="btn-print" class="btn btn-secondary" type="button">Print Results</button>
+              <button id="btn-retake" class="btn btn-secondary" type="button">Retake Mock</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid"></div>
+          <div class="charts-grid" id="charts-grid"></div>
+          <div id="weak-topics-box" class="analysis-box" style="margin-bottom:8px;"></div>
+        </div>
+
+        <div id="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.__DAILY_TEST_DATA__ = /*__DAILY_TEST_DATA__*/null;
+    window.__ARCHIVE_LIST__ = /*__ARCHIVE_LIST__*/[];
+    window.__BASE_PATH__ = /*__BASE_PATH__*/".";
+  </script>
+
+  <script>
+    (function () {
+      const QUESTION_TIME_SEC = 60;
+      const OPTION_KEYS = ["A", "B", "C", "D"];
+
+      const data = window.__DAILY_TEST_DATA__;
+      const archiveList = Array.isArray(window.__ARCHIVE_LIST__) ? window.__ARCHIVE_LIST__ : [];
+      const basePath = window.__BASE_PATH__ || ".";
+
+      const els = {
+        dateLabel: document.getElementById("test-date-label"),
+        modePill: document.getElementById("mode-pill"),
+        archiveSelect: document.getElementById("archive-select"),
+        viewLoading: document.getElementById("view-loading"),
+        viewError: document.getElementById("view-error"),
+        errorMessage: document.getElementById("error-message"),
+        viewEmpty: document.getElementById("view-empty"),
+        emptyMessage: document.getElementById("empty-message"),
+        viewStart: document.getElementById("view-start"),
+        briefingCountPill: document.getElementById("briefing-count-pill"),
+        maxScoreRule: document.getElementById("max-score-rule"),
+        btnStartExam: document.getElementById("btn-start-exam"),
+        btnViewSaved: document.getElementById("btn-view-saved"),
+        viewExam: document.getElementById("view-exam"),
+        qCounter: document.getElementById("q-counter"),
+        timerBox: document.getElementById("timer-box"),
+        timerDisplay: document.getElementById("timer-display"),
+        timerBarFill: document.getElementById("timer-bar-fill"),
+        sectorTrack: document.getElementById("sector-track"),
+        qMeta: document.getElementById("q-meta"),
+        qVignette: document.getElementById("q-vignette"),
+        qImageWrap: document.getElementById("q-image-wrap"),
+        qOptions: document.getElementById("q-options"),
+        btnNext: document.getElementById("btn-next"),
+        viewResults: document.getElementById("view-results"),
+        resultsSubtitle: document.getElementById("results-subtitle"),
+        kpiGrid: document.getElementById("kpi-grid"),
+        chartsGrid: document.getElementById("charts-grid"),
+        weakTopicsBox: document.getElementById("weak-topics-box"),
+        reviewList: document.getElementById("review-list"),
+        btnPrint: document.getElementById("btn-print"),
+        btnRetake: document.getElementById("btn-retake")
+      };
+
+      let state = {
+        currentIndex: 0,
+        selectedOption: null,
+        locked: false,
+        secondsLeft: QUESTION_TIME_SEC,
+        timerId: null,
+        questionStartTs: 0,
+        responses: [],
+        completed: false
+      };
+
+      function showOnly(section) {
+        [els.viewLoading, els.viewError, els.viewEmpty, els.viewStart, els.viewExam, els.viewResults].forEach((v) => {
+          v.classList.add("hidden");
+        });
+        section.classList.remove("hidden");
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function storageKey(dateStr) {
+        return "dailytest_attempt_" + dateStr;
+      }
+
+      function loadSavedAttempt(dateStr) {
+        try {
+          const raw = localStorage.getItem(storageKey(dateStr));
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.responses)) return null;
+          return parsed;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveAttempt(dateStr, payload) {
+        try {
+          localStorage.setItem(storageKey(dateStr), JSON.stringify(payload));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+
+      function populateArchive() {
+        els.archiveSelect.innerHTML = "";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = archiveList.length ? `Archive (${archiveList.length} tests)` : "Archive (0 tests)";
+        els.archiveSelect.appendChild(defaultOpt);
+
+        archiveList.forEach((entry) => {
+          const opt = document.createElement("option");
+          opt.value = `${basePath}/archive/${entry.date}.html`;
+          opt.textContent = `${entry.date} (${entry.count} Qs)`;
+          if (data && data.date === entry.date) {
+            opt.textContent += " • Current";
+          }
+          els.archiveSelect.appendChild(opt);
+        });
+
+        els.archiveSelect.addEventListener("change", (e) => {
+          const target = e.target.value;
+          if (target) {
+            window.location.href = target;
+          }
+        });
+      }
+
+      function resolveImageSrc(img) {
+        if (!img) return null;
+        const raw = typeof img === "string" ? img : img.src;
+        if (!raw) return null;
+        if (/^(https?:|data:|\/)/i.test(raw)) return raw;
+        return `${basePath}/${raw.replace(/^\.\//, "")}`;
+      }
+
+      function renderImageInto(container, img) {
+        container.innerHTML = "";
+        const src = resolveImageSrc(img);
+        if (!src) {
+          container.classList.add("hidden");
+          return;
+        }
+        container.classList.remove("hidden");
+        const imageEl = document.createElement("img");
+        imageEl.src = src;
+        imageEl.alt = (typeof img === "object" && img.alt) ? img.alt : "Clinical image";
+        imageEl.onerror = () => {
+          container.innerHTML = '<div class="q-image-fallback">Clinical image unavailable or failed to load.</div>';
+        };
+        container.appendChild(imageEl);
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function updateTimerUI() {
+        els.timerDisplay.textContent = `${String(state.secondsLeft).padStart(2, "0")}s`;
+        const pct = Math.max(0, Math.min(100, (state.secondsLeft / QUESTION_TIME_SEC) * 100));
+        els.timerBarFill.style.width = `${pct}%`;
+
+        els.timerBox.classList.remove("warning", "danger");
+        if (state.secondsLeft <= 10) {
+          els.timerBox.classList.add("danger");
+          els.timerBarFill.style.backgroundColor = "var(--f1-red)";
+        } else if (state.secondsLeft <= 25) {
+          els.timerBox.classList.add("warning");
+          els.timerBarFill.style.backgroundColor = "var(--caution-amber)";
+        } else {
+          els.timerBarFill.style.backgroundColor = "var(--sector-green)";
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.secondsLeft = QUESTION_TIME_SEC;
+        state.questionStartTs = Date.now();
+        updateTimerUI();
+
+        state.timerId = setInterval(() => {
+          if (state.locked) {
+            stopTimer();
+            return;
+          }
+          state.secondsLeft -= 1;
+          if (state.secondsLeft <= 0) {
+            state.secondsLeft = 0;
+            updateTimerUI();
+            submitCurrentQuestion(true);
+          } else {
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+
+      function renderSectorTrack() {
+        const total = data.questions.length;
+        els.sectorTrack.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
+        els.sectorTrack.innerHTML = "";
+        for (let i = 0; i < total; i++) {
+          const pip = document.createElement("div");
+          pip.className = "sector-pip";
+          if (i < state.currentIndex) pip.classList.add("done");
+          else if (i === state.currentIndex) pip.classList.add("active");
+          els.sectorTrack.appendChild(pip);
+        }
+      }
+
+      function renderQuestion() {
+        const q = data.questions[state.currentIndex];
+        const total = data.questions.length;
+        state.selectedOption = null;
+        state.locked = false;
+
+        els.modePill.textContent = "LIVE EXAM";
+        els.qCounter.textContent = `QUESTION ${String(state.currentIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        els.btnNext.textContent = state.currentIndex === total - 1 ? "Submit & Finish" : "Submit & Next";
+        els.btnNext.disabled = false;
+
+        renderSectorTrack();
+
+        const diffClass = `tag--diff-${String(q.difficulty || "Moderate").replace(/\s+/g, "-")}`;
+        els.qMeta.innerHTML = `
+          <span class="tag">${escapeHtml(q.subject)}</span>
+          <span class="tag">${escapeHtml(q.topic)}</span>
+          <span class="tag ${diffClass}">${escapeHtml(q.difficulty)}</span>
+        `;
+
+        els.qVignette.textContent = q.stem;
+        renderImageInto(els.qImageWrap, q.image);
+
+        els.qOptions.innerHTML = "";
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", "false");
+          btn.dataset.index = String(idx);
+          btn.innerHTML = `<span class="option-key">${OPTION_KEYS[idx]}</span><span>${escapeHtml(optText)}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.locked) return;
+            state.selectedOption = idx;
+            Array.from(els.qOptions.children).forEach((child, cIdx) => {
+              const isSel = cIdx === idx;
+              child.classList.toggle("selected", isSel);
+              child.setAttribute("aria-checked", isSel ? "true" : "false");
+            });
+          });
+          els.qOptions.appendChild(btn);
+        });
+
+        startTimer();
+      }
+
+      function submitCurrentQuestion(isTimeout) {
+        if (state.locked || state.completed) return;
+        state.locked = true;
+        stopTimer();
+
+        Array.from(els.qOptions.children).forEach((btn) => {
+          btn.disabled = true;
+        });
+        els.btnNext.disabled = true;
+
+        const q = data.questions[state.currentIndex];
+        const elapsedSec = Math.min(
+          QUESTION_TIME_SEC,
+          Math.max(1, Math.round((Date.now() - state.questionStartTs) / 1000))
+        );
+        const chosen = state.selectedOption;
+        let marks = 0;
+        let status = "unanswered";
+
+        if (chosen !== null && chosen !== undefined) {
+          if (chosen === q.answer) {
+            marks = 4;
+            status = "correct";
+          } else {
+            marks = -1;
+            status = "wrong";
+          }
+        }
+
+        state.responses.push({
+          id: q.id,
+          selected: chosen,
+          status,
+          marks,
+          timeSec: isTimeout ? QUESTION_TIME_SEC : elapsedSec,
+          timedOut: Boolean(isTimeout)
+        });
+
+        if (state.currentIndex < data.questions.length - 1) {
+          state.currentIndex += 1;
+          renderQuestion();
+        } else {
+          finishExam();
+        }
+      }
+
+      function finishExam() {
+        state.completed = true;
+        stopTimer();
+        const attempt = {
+          date: data.date,
+          completedAt: new Date().toISOString(),
+          responses: state.responses
+        };
+        saveAttempt(data.date, attempt);
+        renderResults(attempt);
+      }
+
+      function computeAnalytics(attempt) {
+        const questions = data.questions;
+        const responses = attempt.responses;
+        let score = 0;
+        let correct = 0;
+        let wrong = 0;
+        let unanswered = 0;
+        let totalTime = 0;
+
+        const bySubject = {};
+        const byDifficulty = {};
+        const byTopic = {};
+
+        questions.forEach((q, idx) => {
+          const r = responses[idx] || { selected: null, status: "unanswered", marks: 0, timeSec: 0 };
+          score += r.marks;
+          totalTime += r.timeSec || 0;
+          if (r.status === "correct") correct += 1;
+          else if (r.status === "wrong") wrong += 1;
+          else unanswered += 1;
+
+          if (!bySubject[q.subject]) bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, unanswered: 0, marks: 0 };
+          bySubject[q.subject].total += 1;
+          bySubject[q.subject][r.status] += 1;
+          bySubject[q.subject].marks += r.marks;
+
+          const diff = q.difficulty || "Moderate";
+          if (!byDifficulty[diff]) byDifficulty[diff] = { total: 0, correct: 0, wrong: 0, unanswered: 0, marks: 0 };
+          byDifficulty[diff].total += 1;
+          byDifficulty[diff][r.status] += 1;
+          byDifficulty[diff].marks += r.marks;
+
+          const topicKey = `${q.subject} • ${q.topic}`;
+          if (!byTopic[topicKey]) byTopic[topicKey] = { total: 0, missed: 0 };
+          byTopic[topicKey].total += 1;
+          if (r.status !== "correct") byTopic[topicKey].missed += 1;
+        });
+
+        const attempted = correct + wrong;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const maxScore = questions.length * 4;
+        const avgTime = questions.length > 0 ? (totalTime / questions.length).toFixed(1) : "0.0";
+
+        const weakTopics = Object.entries(byTopic)
+          .filter(([, v]) => v.missed > 0)
+          .sort((a, b) => b[1].missed - a[1].missed);
+
+        return {
+          score,
+          maxScore,
+          correct,
+          wrong,
+          unanswered,
+          attempted,
+          accuracy,
+          totalTime,
+          avgTime,
+          bySubject,
+          byDifficulty,
+          weakTopics
+        };
+      }
+
+      function renderDonutSvg(correct, wrong, unanswered) {
+        const total = Math.max(1, correct + wrong + unanswered);
+        const r = 42;
+        const c = 2 * Math.PI * r;
+        const lenC = (correct / total) * c;
+        const lenW = (wrong / total) * c;
+        const lenU = (unanswered / total) * c;
+
+        return `
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <svg width="112" height="112" viewBox="0 0 112 112" aria-label="Performance breakdown chart">
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#202430" stroke-width="14"></circle>
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#00d26a" stroke-width="14"
+                stroke-dasharray="${lenC} ${c}" stroke-dashoffset="0" transform="rotate(-90 56 56)"></circle>
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#e10600" stroke-width="14"
+                stroke-dasharray="${lenW} ${c}" stroke-dashoffset="${-lenC}" transform="rotate(-90 56 56)"></circle>
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#ffb800" stroke-width="14"
+                stroke-dasharray="${lenU} ${c}" stroke-dashoffset="${-(lenC + lenW)}" transform="rotate(-90 56 56)"></circle>
+              <text x="56" y="60" text-anchor="middle" fill="#f4f6fa" font-family="monospace" font-size="14" font-weight="800">${total} Qs</text>
+            </svg>
+            <div style="font-family:var(--font-mono);font-size:0.78rem;display:grid;gap:6px;">
+              <div><span style="color:var(--sector-green);">■</span> Correct: ${correct} (+${correct * 4})</div>
+              <div><span style="color:#ff6b66;">■</span> Incorrect: ${wrong} (-${wrong})</div>
+              <div><span style="color:var(--caution-amber);">■</span> Unanswered: ${unanswered} (0)</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBreakdownBars(mapObj) {
+        return Object.entries(mapObj).map(([label, stats]) => {
+          const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+          return `
+            <div class="bar-row">
+              <div class="bar-row-head">
+                <span>${escapeHtml(label)}</span>
+                <span>${stats.correct}/${stats.total} (${pct}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderResults(attempt) {
+        els.modePill.textContent = "REVIEW MODE";
+        showOnly(els.viewResults);
+
+        const stats = computeAnalytics(attempt);
+        const mins = Math.floor(stats.totalTime / 60);
+        const secs = stats.totalTime % 60;
+        const timeFormatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+        els.resultsSubtitle.textContent = `DATE: ${data.date} • COMPLETED ${new Date(attempt.completedAt).toLocaleString()}`;
+
+        els.kpiGrid.innerHTML = `
+          <div class="kpi-card kpi-card--score">
+            <div class="kpi-label">Total Score</div>
+            <div class="kpi-val">${stats.score} / ${stats.maxScore}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Accuracy</div>
+            <div class="kpi-val">${stats.accuracy}%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Correct / Wrong / Skip</div>
+            <div class="kpi-val">${stats.correct} / ${stats.wrong} / ${stats.unanswered}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total / Avg Time</div>
+            <div class="kpi-val">${timeFormatted} <span style="font-size:0.85rem;color:var(--text-secondary);">(${stats.avgTime}s)</span></div>
+          </div>
+        `;
+
+        els.chartsGrid.innerHTML = `
+          <div class="chart-card">
+            <div class="chart-title">Performance Breakdown</div>
+            ${renderDonutSvg(stats.correct, stats.wrong, stats.unanswered)}
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Difficulty-Wise Performance</div>
+            ${renderBreakdownBars(stats.byDifficulty)}
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Subject-Wise Performance</div>
+            ${renderBreakdownBars(stats.bySubject)}
+          </div>
+        `;
+
+        if (stats.weakTopics.length) {
+          els.weakTopicsBox.innerHTML = `
+            <h4>Weak Topics &amp; Improvement Areas</h4>
+            <p>${stats.weakTopics.map(([topic, v]) => `${escapeHtml(topic)} (${v.missed}/${v.total} missed)`).join(" • ")}</p>
+          `;
+        } else {
+          els.weakTopicsBox.innerHTML = `
+            <h4>Weak Topics &amp; Improvement Areas</h4>
+            <p>Clean sweep — 100% accuracy across all tested topics.</p>
+          `;
+        }
+
+        els.reviewList.innerHTML = "";
+        data.questions.forEach((q, idx) => {
+          const r = attempt.responses[idx] || { selected: null, status: "unanswered", marks: 0, timeSec: 0 };
+          const card = document.createElement("article");
+          card.className = `review-card is-${r.status}`;
+
+          const statusLabel = r.status === "correct"
+            ? "+4 CORRECT"
+            : r.status === "wrong"
+              ? "-1 INCORRECT"
+              : "0 UNANSWERED";
+          const statusClass = r.status === "correct"
+            ? "status-correct"
+            : r.status === "wrong"
+              ? "status-wrong"
+              : "status-unanswered";
+
+          const optionsHtml = q.options.map((opt, oIdx) => {
+            const isAns = oIdx === q.answer;
+            const isSel = oIdx === r.selected;
+            const isTrap = oIdx === q.trap;
+            let cls = "rev-opt";
+            if (isAns) cls += " rev-correct";
+            else if (isSel) cls += " rev-wrong";
+
+            let badges = "";
+            if (isAns) badges += '<span class="badge badge-correct">Correct</span>';
+            if (isSel) badges += '<span class="badge badge-yours">Your Choice</span>';
+            if (isTrap) badges += '<span class="badge badge-trap">Trap Option</span>';
+
+            const wrongReason = (!isAns && Array.isArray(q.explanations) && q.explanations[oIdx])
+              ? `<div style="margin-top:6px;font-size:0.84rem;color:var(--text-secondary);">Why wrong: ${escapeHtml(q.explanations[oIdx])}</div>`
+              : "";
+
+            return `<div class="${cls}"><strong>${OPTION_KEYS[oIdx]}.</strong> ${escapeHtml(opt)} ${badges}${wrongReason}</div>`;
+          }).join("");
+
+          card.innerHTML = `
+            <div class="panel-header">
+              <div class="q-meta" style="margin-bottom:0;">
+                <span class="tag">Q${String(idx + 1).padStart(2, "0")}</span>
+                <span class="tag">${escapeHtml(q.subject)}</span>
+                <span class="tag">${escapeHtml(q.topic)}</span>
+                <span class="tag">${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="review-status ${statusClass}">${statusLabel} • ${r.timeSec}s</span>
+            </div>
+            <div class="vignette">${escapeHtml(q.stem)}</div>
+            <div class="q-image-wrap hidden" id="rev-img-${idx}"></div>
+            <div class="review-options">${optionsHtml}</div>
+            <div class="analysis-grid">
+              <div class="analysis-box">
+                <h4>Correct Answer Explanation</h4>
+                <p>${escapeHtml(q.correctExplanation || "See key learning point.")}</p>
+              </div>
+              <div class="analysis-box trap-box">
+                <h4>Trap Analysis (Option ${OPTION_KEYS[q.trap] || "?"})</h4>
+                <p>${escapeHtml(q.trapReason || "Deliberate distractor.")}</p>
+              </div>
+              <div class="analysis-box">
+                <h4>Key Learning Point</h4>
+                <p>${escapeHtml(q.keyPoint || "")}</p>
+              </div>
+              <div class="analysis-box pearl-box">
+                <h4>High-Yield Pearl</h4>
+                <p>${escapeHtml(q.pearl || "")}</p>
+              </div>
+            </div>
+          `;
+
+          els.reviewList.appendChild(card);
+          const revImgEl = card.querySelector(`#rev-img-${idx}`);
+          renderImageInto(revImgEl, q.image);
+        });
+      }
+
+      function startExam() {
+        state = {
+          currentIndex: 0,
+          selectedOption: null,
+          locked: false,
+          secondsLeft: QUESTION_TIME_SEC,
+          timerId: null,
+          questionStartTs: 0,
+          responses: [],
+          completed: false
+        };
+        showOnly(els.viewExam);
+        renderQuestion();
+      }
+
+      function init() {
+        populateArchive();
+
+        if (!data || typeof data !== "object") {
+          els.dateLabel.textContent = "DATE: UNAVAILABLE";
+          els.modePill.textContent = "ERROR";
+          els.errorMessage.textContent = "Daily mock-test payload is missing or invalid.";
+          showOnly(els.viewError);
+          return;
+        }
+
+        els.dateLabel.textContent = `DATE: ${data.date || "UNKNOWN"}`;
+
+        if (!Array.isArray(data.questions) || data.questions.length === 0) {
+          els.modePill.textContent = "EMPTY BANK";
+          if (data.warning) {
+            els.emptyMessage.textContent = data.warning;
+          }
+          showOnly(els.viewEmpty);
+          return;
+        }
+
+        const qCount = data.questions.length;
+        els.briefingCountPill.textContent = `${qCount} QUESTIONS`;
+        els.maxScoreRule.textContent = `${qCount * 4} Marks`;
+
+        const saved = loadSavedAttempt(data.date);
+        if (saved && saved.responses.length === qCount) {
+          els.btnViewSaved.classList.remove("hidden");
+          els.btnViewSaved.addEventListener("click", () => renderResults(saved));
+        }
+
+        els.btnStartExam.addEventListener("click", startExam);
+        els.btnNext.addEventListener("click", () => submitCurrentQuestion(false));
+        els.btnPrint.addEventListener("click", () => window.print());
+        els.btnRetake.addEventListener("click", startExam);
+
+        els.modePill.textContent = "BRIEFING";
+        showOnly(els.viewStart);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

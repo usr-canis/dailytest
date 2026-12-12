@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-12T00:00:00Z",
+  "subjects": [
+    "Medicine",
+    "Surgery",
+    "OBG",
+    "PSM",
+    "Pharmacology",
+    "Pathology",
+    "Paediatrics",
+    "Anatomy",
+    "Physiology",
+    "Biochemistry",
+    "Microbiology",
+    "Forensic Medicine",
+    "Ophthalmology",
+    "ENT",
+    "Orthopaedics",
+    "Psychiatry",
+    "Dermatology",
+    "Anaesthesia",
+    "Radiology"
+  ],
+  "questions": []
+}
