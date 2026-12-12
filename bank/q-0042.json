@@ -1,0 +1,24 @@
+{
+  "id": "q-0042",
+  "subject": "Psychiatry",
+  "topic": "Alcohol withdrawal delirium tremens",
+  "difficulty": "Hard",
+  "stem": "A 48-year-old man with chronic heavy alcohol use and Child-Pugh Class C cirrhosis is admitted for an ankle fracture. Seventy-two hours after admission, he becomes severely agitated, disoriented to time and place, diaphoretic, tachycardic (HR 132/min), febrile (38.6°C), and reports seeing insects crawling on the bedsheets. Which benzodiazepine is preferred for managing this condition in the setting of severe hepatic dysfunction?",
+  "image": null,
+  "options": [
+    "Diazepam",
+    "Lorazepam",
+    "Chlordiazepoxide",
+    "Haloperidol monotherapy"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "Delirium tremens (48–96 hours after alcohol cessation) is treated with benzodiazepines; in liver cirrhosis, LOT drugs (Lorazepam, Oxazepam, Temazepam) are preferred because they undergo glucuronidation without active hepatic metabolites.",
+  "why": [
+    "Diazepam undergoes hepatic cytochrome P450 oxidation to long-acting active metabolites (desmethyldiazepam), risking prolonged sedation and encephalopathy in cirrhosis.",
+    null,
+    "Chlordiazepoxide is standard for uncomplicated alcohol withdrawal with intact liver function, but relies on hepatic oxidation and accumulates in cirrhosis.",
+    "Haloperidol lowers the seizure threshold and does not address GABA-A receptor withdrawal; it should never be used as monotherapy in delirium tremens."
+  ],
+  "pearl": "Alcohol withdrawal timeline: Tremors (6–12h) -> Hallucinosis (12–24h) -> Withdrawal seizures (24–48h) -> Delirium tremens (48–96h). Cirrhosis-safe benzodiazepines = LOT (Lorazepam, Oxazepam, Temazepam)."
+}

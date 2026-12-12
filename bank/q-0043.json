@@ -1,0 +1,24 @@
+{
+  "id": "q-0043",
+  "subject": "Anaesthesia",
+  "topic": "Local anaesthetic systemic toxicity intralipid",
+  "difficulty": "Hard",
+  "stem": "Immediately after an inadvertent intravascular injection during a brachial plexus block using bupivacaine, a 42-year-old woman complains of circumoral numbness and tinnitus, followed by generalized tonic-clonic seizures and refractory ventricular fibrillation. Beyond standard ACLS (with reduced epinephrine doses), what is the specific life-saving rescue therapy?",
+  "image": null,
+  "options": [
+    "Intravenous 20% lipid emulsion (Intralipid)",
+    "Intravenous lidocaine bolus",
+    "Intravenous sodium bicarbonate 8.4%",
+    "Intravenous amiodarone 300 mg plus high-dose vasopressin"
+  ],
+  "answer": 0,
+  "trap": 1,
+  "key": "Local anaesthetic systemic toxicity (LAST), especially bupivacaine-induced cardiotoxicity, is treated specifically with 20% intravenous lipid emulsion ('lipid sink' + myocardial metabolic rescue).",
+  "why": [
+    null,
+    "Lidocaine is itself a Class Ib local anaesthetic; administering it in LAST worsens sodium channel blockade and CNS/cardiac toxicity.",
+    "Sodium bicarbonate treats tricyclic antidepressant (TCA) cardiotoxicity, whereas bupivacaine binds avidly to cardiac Na+ channels and requires lipid emulsion.",
+    "Vasopressin is avoided and lidocaine is contraindicated in LAST; amiodarone is a secondary antiarrhythmic option only after 20% lipid emulsion is initiated."
+  ],
+  "pearl": "LAST rescue = 20% Intravenous Lipid Emulsion (1.5 mL/kg bolus + 0.25 mL/kg/min infusion). Avoid lidocaine, vasopressin, calcium channel blockers, and beta-blockers; reduce epinephrine to <=1 mcg/kg."
+}

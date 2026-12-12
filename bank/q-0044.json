@@ -1,0 +1,24 @@
+{
+  "id": "q-0044",
+  "subject": "Radiology",
+  "topic": "Achalasia cardia bird-beak barium swallow",
+  "difficulty": "Moderate",
+  "stem": "A 36-year-old woman presents with a 2-year history of progressive dysphagia to both solids and liquids, regurgitation of undigested food, and nocturnal cough. A barium swallow demonstrates a dilated, fluid-filled oesophagus tapering smoothly at the gastro-oesophageal junction to a 'bird-beak' appearance. Which diagnostic test is the gold standard to confirm the diagnosis?",
+  "image": null,
+  "options": [
+    "24-hour ambulatory oesophageal pH monitoring",
+    "High-resolution oesophageal manometry",
+    "CT thorax with oral contrast",
+    "Barium meal follow-through"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Achalasia cardia (loss of myenteric Auerbach plexus ganglion cells) is suspected on 'bird-beak' barium swallow and confirmed by oesophageal manometry (incomplete LES relaxation + aperistalsis).",
+  "why": [
+    "24-hour pH monitoring is the gold standard for gastro-oesophageal reflux disease (GERD), not achalasia.",
+    null,
+    "CT thorax helps exclude pseudoachalasia (e.g., gastro-oesophageal junction tumour) in older patients, but does not measure LES relaxation pressure.",
+    "Barium meal follow-through evaluates the stomach and small bowel, whereas manometry is the functional gold standard for achalasia."
+  ],
+  "pearl": "Achalasia cardia: Barium swallow = 'Bird-beak' sign; Gold standard = Oesophageal manometry (absent peristalsis + incomplete LES relaxation with high resting LES pressure)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0041",
+  "subject": "Dermatology",
+  "topic": "Psoriasis Auspitz sign and Koebner phenomenon",
+  "difficulty": "Moderate",
+  "stem": "A 34-year-old man presents with well-demarcated erythematous plaques topped by silvery-white micaceous scales over his elbows, knees, and scalp. Gentle scraping of the scales produces pinpoint bleeding points (Auspitz sign). Histopathology of a plaque shows parakeratosis, regular acanthosis, Munro microabscesses, and suprapapillary thinning. Which pathological mechanism directly accounts for the Auspitz sign?",
+  "image": null,
+  "options": [
+    "Subcorneal IgG deposition causing acantholysis",
+    "Thinning of the epidermis over elongated, dilated dermal papillae capillaries",
+    "Liquefactive degeneration of the basal cell layer",
+    "Eosinophilic spongiosis in the stratum spinosum"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "Auspitz sign (pinpoint bleeding on scale removal in psoriasis) occurs because of suprapapillary epidermal thinning over dilated, tortuous dermal papillary capillaries.",
+  "why": [
+    "Subcorneal IgG acantholysis is seen in pemphigus foliaceus, which produces superficial crusted erosions rather than silvery plaques with Auspitz sign.",
+    null,
+    "Liquefactive degeneration of the basal layer (with Civatte bodies and band-like lymphocytic infiltrate) is characteristic of lichen planus, not psoriasis.",
+    "Eosinophilic spongiosis is seen in pemphigoid, allergic contact dermatitis, or arthropod reactions."
+  ],
+  "pearl": "Psoriasis histopathology: Munro microabscesses (neutrophils in stratum corneum), Kogoj spongiform pustules, parakeratosis, and suprapapillary thinning (causes Auspitz sign)."
+}

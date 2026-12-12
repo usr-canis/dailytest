@@ -62,6 +62,11 @@
     { "id": "q-0037", "file": "bank/q-0037.json" },
     { "id": "q-0038", "file": "bank/q-0038.json" },
     { "id": "q-0039", "file": "bank/q-0039.json" },
-    { "id": "q-0040", "file": "bank/q-0040.json" }
+    { "id": "q-0040", "file": "bank/q-0040.json" },
+    { "id": "q-0041", "file": "bank/q-0041.json" },
+    { "id": "q-0042", "file": "bank/q-0042.json" },
+    { "id": "q-0043", "file": "bank/q-0043.json" },
+    { "id": "q-0044", "file": "bank/q-0044.json" },
+    { "id": "q-0045", "file": "bank/q-0045.json" }
   ]
 }

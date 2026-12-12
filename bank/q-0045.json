@@ -1,0 +1,32 @@
+{
+  "id": "q-0045",
+  "subject": "Medicine",
+  "topic": "Atrial fibrillation anticoagulation (CHA2DS2-VASc)",
+  "difficulty": "Hard",
+  "stem": "A 68-year-old woman with hypertension and type 2 diabetes mellitus presents with palpitations. Her rhythm strip is shown. She has no history of stroke, heart failure, or vascular disease. What is her CHA2DS2-VASc score and the recommended stroke-prevention strategy?",
+  "image": {
+    "generator": "images/ecg.js",
+    "fn": "generateEcgSvg",
+    "params": {
+      "pattern": "afib",
+      "label": "Lead II: Irregularly Irregular Rhythm, Absent P Waves"
+    },
+    "caption": "Rhythm strip showing irregularly irregular narrow-complex QRS intervals with absent P waves."
+  },
+  "options": [
+    "CHA2DS2-VASc = 3; aspirin 75 mg daily",
+    "CHA2DS2-VASc = 4; oral anticoagulation (DOAC or warfarin)",
+    "CHA2DS2-VASc = 2; no antithrombotic therapy needed",
+    "CHA2DS2-VASc = 5; dual antiplatelet therapy"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "In atrial fibrillation, CHA2DS2-VASc = Hypertension (1) + Age 65–74 (1) + Diabetes (1) + Sex female (1) = 4, which mandates oral anticoagulation (DOAC preferred over warfarin in non-valvular AF).",
+  "why": [
+    "The score is 4 (not 3, because age 65–74 gives 1 point, HTN 1, DM 1, female sex 1), and aspirin is no longer recommended for stroke prevention in AF.",
+    null,
+    "Oral anticoagulation is recommended for non-sex CHA2DS2-VASc >=2 (score >=2 in men, >=3 in women); this patient has a score of 4.",
+    "The score is 4 (not 5; age >=75 gives 2 points, whereas age 65–74 gives 1 point), and dual antiplatelet therapy is inferior to oral anticoagulation."
+  ],
+  "pearl": "CHA2DS2-VASc: CHF (1), HTN (1), Age >=75 (2), DM (1), Stroke/TIA (2), Vascular disease (1), Age 65–74 (1), Sex female (1). Aspirin has NO role in AF stroke prevention."
+}
