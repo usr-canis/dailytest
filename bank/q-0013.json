@@ -1,0 +1,32 @@
+{
+  "id": "q-0013",
+  "subject": "ENT",
+  "topic": "Otosclerosis Carhart notch audiogram",
+  "difficulty": "Hard",
+  "stem": "A 32-year-old woman presents with progressive bilateral conductive hearing loss that worsened during her second pregnancy. She hears speech better in noisy environments (paracusis Willisii). Otoscopy reveals normal tympanic membranes with a faint reddish hue over the promontory (Schwartze sign). Her pure-tone audiogram is shown. What is the characteristic audiometric finding at 2,000 Hz and the definitive surgical treatment?",
+  "image": {
+    "generator": "images/audiogram.js",
+    "fn": "generateAudiogramSvg",
+    "params": {
+      "pattern": "otosclerosis",
+      "label": "Pure Tone Audiogram: Right Ear"
+    },
+    "caption": "Pure-tone audiogram showing air-bone gap with a bone-conduction dip at 2,000 Hz."
+  },
+  "options": [
+    "Carhart notch; stapedotomy with prosthesis",
+    "4,000 Hz dip; cochlear implantation",
+    "Low-frequency sensorineural loss; endolymphatic sac decompression",
+    "Carhart notch; myringoplasty"
+  ],
+  "answer": 0,
+  "trap": 3,
+  "key": "Otosclerosis produces a bone-conduction dip at 2,000 Hz (Carhart notch) due to stapes footplate fixation, treated definitively by stapedotomy.",
+  "why": [
+    null,
+    "A 4,000 Hz ('boilermaker') dip in both air and bone conduction is characteristic of noise-induced sensorineural hearing loss, not otosclerosis.",
+    "Fluctuating low-frequency sensorineural hearing loss with vertigo and tinnitus characterizes Meniere disease.",
+    "Myringoplasty repairs tympanic membrane perforations; in otosclerosis the tympanic membrane is intact and the pathology is stapes footplate fixation."
+  ],
+  "pearl": "Carhart notch = 2,000 Hz bone-conduction dip in otosclerosis (disappears after successful stapedotomy); Noise-induced hearing loss = 4,000 Hz dip."
+}

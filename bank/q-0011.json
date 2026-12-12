@@ -1,0 +1,24 @@
+{
+  "id": "q-0011",
+  "subject": "Microbiology",
+  "topic": "Enteric fever Widal vs blood culture timing",
+  "difficulty": "Moderate",
+  "stem": "A 21-year-old college student presents with a 4-day history of stepladder fever (39.4°C), headache, relative bradycardia, and mild abdominal tenderness. He has not taken any antibiotics. Which diagnostic test has the highest sensitivity at this stage of illness?",
+  "image": null,
+  "options": [
+    "Widal tube agglutination test",
+    "Blood culture in bile broth",
+    "Stool culture on MacConkey agar",
+    "Urine culture"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "During the first week of enteric fever (days 1–7), blood culture has the highest sensitivity (~70–90%), whereas Widal antibodies typically rise in the second week.",
+  "why": [
+    "The Widal test detects O and H agglutinins that usually become positive only after day 7–10 (2nd week) and has limited specificity in endemic areas.",
+    null,
+    "Stool culture sensitivity peaks in the 3rd week of enteric fever (and in chronic carriers), though it can be positive earlier.",
+    "Urine culture becomes positive mainly in the 3rd to 4th week of illness and has low sensitivity in week 1."
+  ],
+  "pearl": "BASU mnemonic for enteric fever diagnosis by week: Week 1 = Blood culture; Week 2 = Agglutinins (Widal); Week 3 = Stool/Urine culture. Bone marrow culture remains sensitive even after antibiotics."
+}

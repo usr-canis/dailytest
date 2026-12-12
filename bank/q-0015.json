@@ -1,0 +1,24 @@
+{
+  "id": "q-0015",
+  "subject": "Orthopaedics",
+  "topic": "Supracondylar humerus fracture Volkmann ischaemia",
+  "difficulty": "Hard",
+  "stem": "An 8-year-old boy falls on an outstretched hand and sustains a displaced extension-type supracondylar fracture of the humerus. Six hours after closed reduction and casting in hyperflexion, he develops severe, escalating forearm pain poorly responsive to opioids, tense swelling of the volar forearm, and excruciating pain on passive extension of the fingers. Radial pulse is still weakly palpable. What is the most appropriate immediate action?",
+  "image": null,
+  "options": [
+    "Elevate the limb above heart level and reassure the parents",
+    "Perform immediate cast removal/splitting and emergency fasciotomy",
+    "Obtain a CT angiogram of the upper limb before intervening",
+    "Administer intravenous morphine and reassess in 4 hours"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "Pain out of proportion and pain on passive stretch of the compartment are the earliest clinical signs of acute compartment syndrome; a palpable pulse does NOT rule it out.",
+  "why": [
+    "Elevating a limb with compartment syndrome above heart level reduces arterial perfusion pressure and worsens ischaemia.",
+    null,
+    "Delaying decompression for CT angiography when clinical compartment syndrome is present risks irreversible Volkmann ischaemic contracture.",
+    "Masking pain with opioids and delaying intervention causes permanent muscle necrosis and nerve injury within 4–6 hours."
+  ],
+  "pearl": "In acute compartment syndrome, pain on passive stretch is the earliest and most sensitive sign; pulselessness is a LATE sign (do not wait for loss of pulse to release the cast and perform fasciotomy)."
+}

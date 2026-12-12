@@ -1,0 +1,24 @@
+{
+  "id": "q-0014",
+  "subject": "Ophthalmology",
+  "topic": "Acute angle-closure glaucoma vs open-angle",
+  "difficulty": "Moderate",
+  "stem": "A 62-year-old hypermetropic woman develops sudden severe right ocular pain, headache, nausea, vomiting, and coloured haloes after sitting in a dark cinema hall. Examination reveals conjunctival congestion, a steamy cornea, shallow anterior chamber, a mid-dilated vertically oval non-reactive pupil, and an intraocular pressure of 54 mmHg. Which medication is strictly CONTRAINDICATED in this patient?",
+  "image": null,
+  "options": [
+    "Intravenous acetazolamide",
+    "Topical pilocarpine",
+    "Topical atropine",
+    "Intravenous mannitol"
+  ],
+  "answer": 2,
+  "trap": 1,
+  "key": "Acute angle-closure glaucoma is precipitated by pupillary block in mid-dilation; mydriatics such as topical atropine worsen angle closure and are strictly contraindicated.",
+  "why": [
+    "IV/oral acetazolamide (carbonic anhydrase inhibitor) rapidly reduces aqueous humour production and is first-line acute therapy.",
+    "Topical pilocarpine (miotic) constricts the pupil and pulls the peripheral iris away from the trabecular meshwork once IOP is lowered enough for the iris sphincter to respond.",
+    null,
+    "IV mannitol (hyperosmotic agent) dehydrates the vitreous body to rapidly lower IOP and break the acute attack."
+  ],
+  "pearl": "Acute angle-closure glaucoma: lower IOP first with IV mannitol + acetazolamide + topical timolol, then constrict the pupil with pilocarpine; follow with bilateral laser peripheral iridotomy (LPI)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0012",
+  "subject": "Forensic Medicine",
+  "topic": "Rigor mortis, algor mortis and postmortem lividity",
+  "difficulty": "Hard",
+  "stem": "During an autopsy of a deceased adult found supine, purplish-red discolouration is observed over the posterior aspect of the trunk and thighs, sparing the scapular and gluteal pressure areas. Finger pressure does not blanch the discolouration, and on incision, blood is confined within engorged dermal capillaries without extravasation into subcutaneous tissues. What does this finding indicate?",
+  "image": null,
+  "options": [
+    "Antemortem contusion inflicted shortly before death",
+    "Fixed postmortem lividity (hypostasis), indicating death occurred more than 6–12 hours earlier",
+    "Early postmortem lividity (<2 hours after death)",
+    "Carbon monoxide poisoning"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Postmortem lividity becomes fixed (non-blanching) after 6–12 hours; unlike a contusion, incision shows blood confined to vessels rather than extravasated into soft tissue.",
+  "why": [
+    "An antemortem contusion (bruise) shows blood extravasated into the subcutaneous tissue that cannot be washed away, and it does not spare pressure-bearing areas.",
+    null,
+    "Early postmortem lividity (<6 hours) blanches completely on firm thumb pressure and shifts if the body's position is changed.",
+    "Carbon monoxide poisoning produces cherry-red (bright pink) postmortem lividity, not the typical purplish-red lividity described here."
+  ],
+  "pearl": "Incision test differentiates hypostasis from contusion: blood oozes from cut vessels and washes away in hypostasis, whereas blood is clotted/extravasated into tissues in a contusion."
+}
