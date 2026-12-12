@@ -1,0 +1,24 @@
+{
+  "id": "q-0002",
+  "subject": "Surgery",
+  "topic": "Tension pneumothorax immediate decompression",
+  "difficulty": "Moderate",
+  "stem": "A 29-year-old motorcyclist arrives in the trauma bay after blunt chest trauma with severe dyspnoea, BP 74/46 mmHg, HR 138/min, SpO2 82%, distended neck veins, tracheal deviation to the left, and absent breath sounds with hyperresonance over the right hemithorax. What is the most appropriate immediate next step in management?",
+  "image": null,
+  "options": [
+    "Obtain a portable anteroposterior chest radiograph to confirm pneumothorax",
+    "Perform immediate needle decompression of the right chest followed by tube thoracostomy",
+    "Perform pericardiocentesis via the subxiphoid approach",
+    "Intubate immediately with positive-pressure ventilation before chest decompression"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Tension pneumothorax is a clinical diagnosis requiring immediate needle/finger decompression before any imaging.",
+  "why": [
+    "Ordering a chest X-ray in unstable tension pneumothorax causes fatal delay; imaging is contraindicated when clinical signs of tension physiology are present.",
+    null,
+    "Cardiac tamponade also causes hypotension and JVD (Beck triad), but breath sounds remain equal and percussion is not hyperresonant.",
+    "Positive-pressure ventilation without prior decompression worsens intrathoracic pressure, further impairs venous return, and precipitates cardiac arrest."
+  ],
+  "pearl": "Per ATLS 10th edition (2018), adult needle decompression is performed at the 4th or 5th intercostal space just anterior to the midaxillary line (or 2nd ICS midclavicular line in children), followed by definitive tube thoracostomy."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0003",
+  "subject": "Obstetrics and Gynaecology",
+  "topic": "Pre-eclampsia with severe features and magnesium sulphate",
+  "difficulty": "Hard",
+  "stem": "A 27-year-old primigravida at 35 weeks of gestation is receiving intravenous magnesium sulphate (Zuspan regimen) for pre-eclampsia with severe features. Four hours into the maintenance infusion, her nurse notes a respiratory rate of 10/min, urine output of 15 mL/hour over the past 2 hours, and absent deep tendon reflexes at the knees. What is the most appropriate immediate management?",
+  "image": null,
+  "options": [
+    "Reduce the magnesium sulphate infusion rate by half and recheck in 1 hour",
+    "Stop magnesium sulphate infusion and administer intravenous calcium gluconate",
+    "Administer intravenous furosemide to restore urine output",
+    "Switch from magnesium sulphate to intravenous phenytoin"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Loss of patellar reflexes followed by respiratory depression (<12/min) indicates magnesium toxicity, requiring immediate cessation of MgSO4 and IV calcium gluconate.",
+  "why": [
+    "Continuing MgSO4 at a reduced rate in a patient with absent reflexes and respiratory depression risks imminent respiratory and cardiac arrest.",
+    null,
+    "Oliguria (<30 mL/hr) precipitates MgSO4 accumulation because magnesium is excreted renally, but furosemide does not reverse acute neuromuscular blockade.",
+    "Phenytoin is inferior to magnesium sulphate for eclampsia prophylaxis and does not treat acute hypermagnesaemia."
+  ],
+  "pearl": "MgSO4 toxicity progression: loss of deep tendon reflexes (8–10 mEq/L) -> respiratory depression (12–15 mEq/L) -> cardiac arrest (>25 mEq/L). Antidote: 10 mL of 10% IV calcium gluconate over 3–5 minutes."
+}

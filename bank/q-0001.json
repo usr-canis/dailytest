@@ -1,0 +1,32 @@
+{
+  "id": "q-0001",
+  "subject": "Medicine",
+  "topic": "Acute ST-elevation myocardial infarction localization and complications",
+  "difficulty": "Hard",
+  "stem": "A 58-year-old man with hypertension presents to the emergency department 90 minutes after developing crushing retrosternal chest pain radiating to the left arm. His precordial ECG strip (leads V2–V4) is shown. Five days after successful primary PCI, he develops sudden hypotension, pulmonary oedema, and a new holosystolic murmur loudest at the left lower sternal border with a palpable thrill. Right-heart catheterisation shows a step-up in oxygen saturation from the right atrium to the right ventricle. Which artery was occluded and what is the mechanical complication?",
+  "image": {
+    "generator": "images/ecg.js",
+    "fn": "generateEcgSvg",
+    "params": {
+      "pattern": "stemi-anterior",
+      "label": "Leads V2–V4: Tombstone ST Elevation"
+    },
+    "caption": "Precordial ECG showing convex ST-segment elevation in V2–V4."
+  },
+  "options": [
+    "Left anterior descending artery; posteromedial papillary muscle rupture",
+    "Left anterior descending artery; ventricular septal rupture",
+    "Right coronary artery; ventricular septal rupture",
+    "Left circumflex artery; free wall rupture"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Anterior STEMI (V2–V4) localizes to the LAD; a new holosystolic murmur at the left lower sternal border with an O2 saturation step-up from RA to RV indicates ventricular septal rupture.",
+  "why": [
+    "Posteromedial papillary muscle rupture typically complicates an inferior MI (RCA/LCx) because it has a single blood supply from the PDA, and it causes severe mitral regurgitation without an RA-to-RV oxygen step-up.",
+    null,
+    "Right coronary artery occlusion causes inferior STEMI (leads II, III, aVF), not precordial V2–V4 ST elevation.",
+    "Left circumflex occlusion causes lateral STEMI (I, aVL, V5–V6), and free wall rupture presents with sudden electromechanical dissociation/tamponade rather than a holosystolic murmur with left-to-right shunt."
+  ],
+  "pearl": "An oxygen saturation step-up from right atrium to right ventricle (>5%) confirms ventricular septal rupture (VSR), whereas a tall V wave on PCWP tracing points to papillary muscle rupture."
+}

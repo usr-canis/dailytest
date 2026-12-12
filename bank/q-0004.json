@@ -1,0 +1,24 @@
+{
+  "id": "q-0004",
+  "subject": "Preventive and Social Medicine",
+  "topic": "Sensitivity, specificity, PPV, NPV and prevalence effect",
+  "difficulty": "Very hard",
+  "stem": "A new rapid antigen test for a tropical infection has a sensitivity of 90% and a specificity of 90%. When evaluated in a high-prevalence tertiary hospital cohort (prevalence 50%), its positive predictive value (PPV) is 90%. If the exact same test is deployed in a community screening camp where the disease prevalence is 10%, what will be the new PPV (approximately) and what happens to specificity?",
+  "image": null,
+  "options": [
+    "PPV remains 90%; specificity decreases to 50%",
+    "PPV decreases to ~50%; specificity remains 90%",
+    "PPV decreases to ~10%; specificity remains 90%",
+    "PPV decreases to ~50%; specificity increases to 99%"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Sensitivity and specificity are intrinsic test properties independent of prevalence, whereas PPV falls markedly as disease prevalence decreases.",
+  "why": [
+    "PPV is directly dependent on disease prevalence and cannot stay at 90% when prevalence drops from 50% to 10%; specificity is intrinsic to the test and does not change with prevalence.",
+    null,
+    "Applying Bayes' formula for 1,000 people at 10% prevalence: 100 diseased (90 TP, 10 FN) and 900 healthy (90 FP, 810 TN). PPV = 90 / (90 + 90) = 50%, not 10%.",
+    "Specificity is an intrinsic property of the test in a given population spectrum and does not rise to 99% simply because prevalence fell."
+  ],
+  "pearl": "Lower prevalence -> lower PPV and higher NPV. Sensitivity and specificity remain invariant to changes in prevalence."
+}

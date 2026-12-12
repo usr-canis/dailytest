@@ -1,0 +1,24 @@
+{
+  "id": "q-0005",
+  "subject": "Pharmacology",
+  "topic": "Organophosphate poisoning atropine and pralidoxime",
+  "difficulty": "Moderate",
+  "stem": "A 34-year-old farmer is brought to the emergency department 45 minutes after intentional ingestion of parathion. He has pinpoint pupils, profuse bronchorrhoea, wheezing, bradycardia (HR 44/min), and muscle fasciculations. Intravenous atropine boluses are initiated. Which clinical sign is the most reliable endpoint to guide adequate atropinization?",
+  "image": null,
+  "options": [
+    "Full dilation of pupils (mydriasis)",
+    "Clearing of tracheobronchial secretions and resolution of bronchospasm",
+    "Cessation of skeletal muscle fasciculations",
+    "Normalization of serum pseudocholinesterase levels"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Adequate atropinization in organophosphate poisoning is titrated to drying of pulmonary secretions and adequate heart rate/blood pressure, not pupillary dilation.",
+  "why": [
+    "Pupillary dilation (mydriasis) can occur early or unevenly and is an unreliable marker; waiting for full mydriasis or titrating to pupils risks under- or over-atropinization.",
+    null,
+    "Atropine blocks only muscarinic receptors and has no effect on nicotinic neuromuscular junctions; muscle fasciculations require pralidoxime (2-PAM) before enzyme ageing.",
+    "Serum pseudocholinesterase levels confirm exposure but recover slowly over days to weeks and are never used to titrate acute atropine dosing."
+  ],
+  "pearl": "Atropine reverses muscarinic toxicity (DUMBBELLS; endpoint = clear lungs + HR > 80/min + SBP > 80 mmHg), whereas pralidoxime (2-PAM) regenerates AChE to reverse nicotinic weakness/fasciculations."
+}

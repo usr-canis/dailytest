@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T00:00:00Z",
+  "updatedAt": "2026-12-12T23:20:00+05:30",
   "subjects": [
     "Medicine",
     "Surgery",
-    "OBG",
-    "PSM",
+    "Obstetrics and Gynaecology",
+    "Preventive and Social Medicine",
     "Pharmacology",
     "Pathology",
     "Paediatrics",
@@ -22,5 +22,11 @@
     "Anaesthesia",
     "Radiology"
   ],
-  "questions": []
+  "questions": [
+    { "id": "q-0001", "file": "bank/q-0001.json" },
+    { "id": "q-0002", "file": "bank/q-0002.json" },
+    { "id": "q-0003", "file": "bank/q-0003.json" },
+    { "id": "q-0004", "file": "bank/q-0004.json" },
+    { "id": "q-0005", "file": "bank/q-0005.json" }
+  ]
 }
