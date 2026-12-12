@@ -767,7 +767,6 @@
         </div>
 
         <div class="panel">
-          <div class="q-meta" id="q-meta"></div>
           <div class="vignette" id="q-vignette"></div>
           <div class="q-image-wrap hidden" id="q-image-wrap"></div>
           <div class="options-list" id="q-options" role="radiogroup" aria-label="Answer options"></div>
@@ -1026,13 +1025,6 @@
         els.btnNext.disabled = false;
 
         renderSectorTrack();
-
-        const diffClass = `tag--diff-${String(q.difficulty || "Moderate").replace(/\s+/g, "-")}`;
-        els.qMeta.innerHTML = `
-          <span class="tag">${escapeHtml(q.subject)}</span>
-          <span class="tag">${escapeHtml(q.topic)}</span>
-          <span class="tag ${diffClass}">${escapeHtml(q.difficulty)}</span>
-        `;
 
         els.qVignette.textContent = q.stem;
         renderImageInto(els.qImageWrap, q.image);
