@@ -1,0 +1,24 @@
+{
+  "id": "q-0025",
+  "subject": "Pharmacology",
+  "topic": "Warfarin vs heparin monitoring and reversal",
+  "difficulty": "Hard",
+  "stem": "A 68-year-old man on warfarin for atrial fibrillation presents with an acute intracerebral haemorrhage on CT head. His INR is 4.8. What is the most rapid and effective regimen to reverse his coagulopathy?",
+  "image": null,
+  "options": [
+    "Oral vitamin K1 alone",
+    "4-factor prothrombin complex concentrate (PCC) plus intravenous vitamin K1",
+    "Intravenous protamine sulphate",
+    "Fresh frozen plasma (FFP) alone without vitamin K"
+  ],
+  "answer": 1,
+  "trap": 3,
+  "key": "Life-threatening warfarin bleeding (e.g., ICH) requires immediate 4-factor PCC (factors II, VII, IX, X) to normalize INR within minutes, plus IV vitamin K1 for sustained factor synthesis.",
+  "why": [
+    "Vitamin K1 alone takes 6–24 hours to stimulate hepatic synthesis of clotting factors and is far too slow for acute intracranial haemorrhage.",
+    null,
+    "Protamine sulphate reverses unfractionated heparin (and partially LMWH), not warfarin.",
+    "FFP requires ABO matching, thawing, and large volume infusion (risking volume overload) and is slower and less reliable than 4-factor PCC; without vitamin K, INR rebounds once transfused factors decay."
+  ],
+  "pearl": "Major warfarin bleed = 4-factor PCC (immediate reversal) + IV Vitamin K1 (sustained reversal). Protamine = Heparin reversal; Idarucizumab = Dabigatran; Andexanet alfa = Apixaban/Rivaroxaban."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0021",
+  "subject": "Surgery",
+  "topic": "Epidural vs subdural haematoma CT and lucid interval",
+  "difficulty": "Hard",
+  "stem": "A 23-year-old cricketer is struck on the right temple by a fast delivery. He loses consciousness briefly, regains full alertness for 45 minutes, and then rapidly becomes drowsy with a dilated, unreactive right pupil and left-sided hemiparesis. Non-contrast CT head shows a hyperdense, biconvex (lentiform) collection over the right temporoparietal region that does not cross the coronal suture. Injury to which vessel is the most likely source?",
+  "image": null,
+  "options": [
+    "Bridging cortical veins",
+    "Middle meningeal artery",
+    "Anterior communicating artery",
+    "Middle cerebral artery trunk"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Extradural (epidural) haematoma presents with a lucid interval, temporal bone fracture, and a biconvex CT lesion limited by suture lines, most commonly from middle meningeal artery rupture.",
+  "why": [
+    "Rupture of bridging cortical veins causes a subdural haematoma, which appears crescent-shaped (concave) on CT and crosses suture lines (but not dural reflections).",
+    null,
+    "Anterior communicating artery aneurysm rupture causes subarachnoid haemorrhage (blood in basal cisterns/Sylvian fissure) rather than a lentiform extra-axial collection.",
+    "Middle cerebral artery trunk occlusion causes acute ischaemic stroke (hypodensity after 6–24h), not an extradural haematoma."
+  ],
+  "pearl": "Epidural = Middle meningeal artery -> Biconvex (lens-shaped) -> Does NOT cross suture lines -> Lucid interval + uncal herniation (CN III palsy)."
+}

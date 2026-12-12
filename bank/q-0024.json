@@ -1,0 +1,24 @@
+{
+  "id": "q-0024",
+  "subject": "Preventive and Social Medicine",
+  "topic": "Case-control vs cohort study odds ratio vs relative risk",
+  "difficulty": "Hard",
+  "stem": "To investigate an uncommon adverse drug reaction affecting 1 in 5,000 patients, researchers identify 80 patients who developed the reaction from hospital registries and match them with 240 patients without the reaction, then review prior prescription records for Drug X. Among cases, 40 were exposed to Drug X; among controls, 40 were exposed. What is the appropriate measure of association and its value?",
+  "image": null,
+  "options": [
+    "Relative risk = 3.0",
+    "Odds ratio = 5.0",
+    "Odds ratio = 3.0",
+    "Attributable risk = 33.3%"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "A case-control study (starting from outcome and looking back at exposure) cannot measure incidence, so it uses the Odds Ratio: (a×d)/(b×c) = (40×200)/(40×40) = 5.0.",
+  "why": [
+    "Relative risk requires incidence rates from a cohort or RCT and cannot be directly calculated in a case-control study.",
+    null,
+    "3.0 would result from mistakenly dividing exposure proportions (40/80 ÷ 40/240 = 0.50 / 0.167 = 3.0) instead of calculating the cross-product odds ratio (40×200)/(40×40) = 5.0.",
+    "Attributable risk requires incidence in exposed and unexposed groups from a cohort study."
+  ],
+  "pearl": "Case-control -> Odds Ratio (OR = ad/bc). Cohort -> Relative Risk (RR = Ie/Iu). When disease is rare (<10%), OR approximates RR."
+}

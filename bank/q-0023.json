@@ -1,0 +1,24 @@
+{
+  "id": "q-0023",
+  "subject": "Obstetrics and Gynaecology",
+  "topic": "Postpartum haemorrhage uterine atony stepwise management",
+  "difficulty": "Moderate",
+  "stem": "A 30-year-old multipara with chronic hypertension develops brisk vaginal bleeding immediately after vaginal delivery of a 4.1 kg infant and intact placenta. On palpation, the uterus is boggy and above the umbilicus. After initiating bimanual uterine massage and intravenous oxytocin infusion, bleeding persists. Which uterotonic is CONTRAINDICATED in this patient?",
+  "image": null,
+  "options": [
+    "Intramuscular carboprost (15-methyl PGF2-alpha)",
+    "Methylergonovine (ergometrine)",
+    "Rectal misoprostol",
+    "Intravenous tranexamic acid"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Methylergonovine (ergot alkaloids) causes potent systemic vasoconstriction and is contraindicated in patients with hypertension or pre-eclampsia.",
+  "why": [
+    "Carboprost (PGF2-alpha) is contraindicated in bronchial asthma (causes bronchospasm), not hypertension.",
+    null,
+    "Misoprostol (PGE1 analogue) is safe in hypertension and asthma, though it can cause transient pyrexia/shivering.",
+    "Tranexamic acid (antifibrinolytic, given within 3 hours per WOMAN trial 2017) is safe in hypertension and reduces PPH mortality."
+  ],
+  "pearl": "Uterotonic contraindications: Methylergonovine = avoid in Hypertension; Carboprost (PGF2-alpha) = avoid in Asthma."
+}

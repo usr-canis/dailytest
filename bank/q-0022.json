@@ -1,0 +1,24 @@
+{
+  "id": "q-0022",
+  "subject": "Medicine",
+  "topic": "Hypertrophic cardiomyopathy vs aortic stenosis murmur dynamics",
+  "difficulty": "Hard",
+  "stem": "A 22-year-old competitive runner is evaluated after an episode of exertional syncope. Cardiac auscultation reveals a harsh crescendo-decrescendo systolic murmur at the left lower sternal border that does not radiate to the carotids. Which bedside manoeuvre will characteristically INCREASE the intensity of this murmur?",
+  "image": null,
+  "options": [
+    "Squatting from a standing position",
+    "Valsalva manoeuvre (strain phase)",
+    "Sustained isometric handgrip",
+    "Passive leg elevation while supine"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "In hypertrophic obstructive cardiomyopathy (HOCM), reducing left ventricular preload (Valsalva strain, abrupt standing) narrows the LV outflow tract and increases murmur intensity.",
+  "why": [
+    "Squatting increases venous return (preload) and afterload, distending the LV cavity and DECREASING the HOCM murmur (whereas aortic stenosis murmur increases).",
+    null,
+    "Sustained isometric handgrip raises afterload (SVR), which opposes LV outflow and DECREASES the HOCM murmur.",
+    "Passive leg elevation increases venous return (preload), expanding LV volume and DECREASING the dynamic LVOT obstruction."
+  ],
+  "pearl": "HOCM murmur is the classic exception: it INCREASES with decreased preload (Valsalva, standing) and DECREASES with increased preload/afterload (squatting, leg raise, handgrip)."
+}
