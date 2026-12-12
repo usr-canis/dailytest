@@ -1,0 +1,24 @@
+{
+  "id": "q-0007",
+  "subject": "Paediatrics",
+  "topic": "Tetralogy of Fallot hypercyanotic spell management",
+  "difficulty": "Hard",
+  "stem": "A 9-month-old boy with unrepaired Tetralogy of Fallot develops sudden irritability, tachypnoea, and deepening central cyanosis while crying. On examination, the previously audible systolic ejection murmur over the left upper sternal border has nearly disappeared. After placing the infant in the knee-chest position and administering 100% oxygen, which medication is indicated next?",
+  "image": null,
+  "options": [
+    "Intravenous digoxin",
+    "Intravenous morphine sulphate",
+    "Intravenous furosemide",
+    "Intravenous prostaglandin E1"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "A Tetralogy of Fallot hypercyanotic ('Tet') spell is caused by infundibular spasm and decreased SVR; IV morphine reduces infundibular spasm and hyperpnoea.",
+  "why": [
+    "Digoxin increases myocardial contractility, which worsens right ventricular outflow tract (infundibular) spasm and exacerbates the right-to-left shunt.",
+    null,
+    "Furosemide reduces preload and worsens right-to-left shunting across the VSD during an acute Tet spell.",
+    "Prostaglandin E1 maintains ductal patency in duct-dependent neonates, whereas in a 9-month-old infant with an acute infundibular spell, morphine, propranolol, and phenylephrine are first-line."
+  ],
+  "pearl": "Tet spell management ('K-O-M-P-P'): Knee-chest position (increases SVR), Oxygen, Morphine (calms respiratory drive/infundibulum), Propranolol (relaxes RVOT), Phenylephrine (raises SVR)."
+}

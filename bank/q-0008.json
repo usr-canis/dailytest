@@ -1,0 +1,24 @@
+{
+  "id": "q-0008",
+  "subject": "Anatomy",
+  "topic": "Brachial plexus injuries (Erb vs Klumpke palsy)",
+  "difficulty": "Moderate",
+  "stem": "Following a difficult breech delivery with excessive traction on the abducted upper limb, a neonate is noted to have clawing of the medial two digits, wasting of the hypothenar eminence, and ipsilateral ptosis with miosis. Injury to which nerve roots best explains this presentation?",
+  "image": null,
+  "options": [
+    "C5 and C6 roots (Erb point)",
+    "C8 and T1 roots (lower trunk)",
+    "Posterior cord of the brachial plexus",
+    "C7 root (middle trunk)"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Klumpke palsy involves C8–T1 (lower trunk), causing paralysis of intrinsic hand muscles (claw hand) and Horner syndrome due to T1 sympathetic fibre injury.",
+  "why": [
+    "C5–C6 injury (Erb-Duchenne palsy) affects deltoid, supraspinatus, biceps, and brachioradialis, producing the 'waiter's tip' deformity without Horner syndrome.",
+    null,
+    "Posterior cord injury affects the radial and axillary nerves (wrist drop and deltoid paralysis), sparing intrinsic hand muscles and T1 sympathetics.",
+    "Isolated C7 injury impairs elbow extension and wrist extension without causing T1-mediated Horner syndrome or intrinsic hand wasting."
+  ],
+  "pearl": "Klumpke palsy (C8–T1) = upward arm traction -> claw hand + Horner syndrome (ptosis, miosis, anhidrosis via T1 preganglionic sympathetic fibres)."
+}

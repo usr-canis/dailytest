@@ -1,0 +1,24 @@
+{
+  "id": "q-0010",
+  "subject": "Biochemistry",
+  "topic": "Glycogen storage diseases (Von Gierke, Pompe, McArdle)",
+  "difficulty": "Very hard",
+  "stem": "A 5-month-old infant presents with severe fasting hypoglycaemia, seizures, doll-like facies, massive hepatomegaly (without splenomegaly), lactic acidosis, hyperuricaemia, and hypertriglyceridaemia. Administration of glucagon fails to raise blood glucose levels. Deficiency of which enzyme is responsible?",
+  "image": null,
+  "options": [
+    "Muscle glycogen phosphorylase (Type V)",
+    "Glucose-6-phosphatase (Type Ia)",
+    "Acid alpha-glucosidase (Type II)",
+    "Debranching enzyme (Type III)"
+  ],
+  "answer": 1,
+  "trap": 3,
+  "key": "Von Gierke disease (GSD Type Ia, glucose-6-phosphatase deficiency) prevents both glycogenolysis and gluconeogenesis from releasing free glucose, causing severe fasting hypoglycaemia, lactic acidosis, hyperuricaemia, and hepatomegaly.",
+  "why": [
+    "McArdle disease (Type V) presents in adolescents/adults with exercise intolerance, painful muscle cramps, and myoglobinuria ('second-wind' phenomenon), without hepatomegaly or hypoglycaemia.",
+    null,
+    "Pompe disease (Type II, lysosomal acid maltase deficiency) presents in infancy with cardiomegaly, hypotonia, and macroglossia, without severe fasting hypoglycaemia.",
+    "Cori disease (Type III, debranching enzyme deficiency) causes milder fasting hypoglycaemia and hepatomegaly, but gluconeogenesis remains intact so lactate and uric acid are typically normal, and glucagon after a meal can raise glucose."
+  ],
+  "pearl": "Von Gierke (GSD I) = Glucose-6-phosphatase deficiency -> trapped G6P shunts to lactate (lactic acidosis), HMP shunt -> uric acid (gout), and triglycerides (hyperlipidaemia), with NO glucose rise after glucagon."
+}

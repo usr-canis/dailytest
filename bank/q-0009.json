@@ -1,0 +1,32 @@
+{
+  "id": "q-0009",
+  "subject": "Physiology",
+  "topic": "Spirometry obstructive vs restrictive flow-volume loop",
+  "difficulty": "Hard",
+  "stem": "A 61-year-old chronic smoker with progressive exertional dyspnoea undergoes spirometry. His flow-volume loop is shown. Which combination of pulmonary function parameters is most consistent with this tracing?",
+  "image": {
+    "generator": "images/flow_volume.js",
+    "fn": "generateFlowVolumeSvg",
+    "params": {
+      "pattern": "obstructive",
+      "label": "Spirometry: Flow-Volume Loop"
+    },
+    "caption": "Flow-volume loop demonstrating concave ('scooped-out') expiratory limb."
+  },
+  "options": [
+    "Reduced FEV1/FVC ratio (<0.70), increased total lung capacity (TLC), increased residual volume (RV)",
+    "Normal or increased FEV1/FVC ratio (>0.80), reduced TLC, reduced RV",
+    "Reduced FEV1/FVC ratio (<0.70), reduced TLC, reduced RV",
+    "Normal FEV1/FVC ratio, reduced DLCO, normal lung volumes"
+  ],
+  "answer": 0,
+  "trap": 2,
+  "key": "A concave ('scooped-out') expiratory flow-volume loop is classic for obstructive airway disease (COPD/emphysema), characterized by reduced FEV1/FVC (<0.70) and air trapping (increased RV and TLC).",
+  "why": [
+    null,
+    "Normal/increased FEV1/FVC with reduced TLC and RV characterizes restrictive lung disease, which produces a narrow, tall 'witch's hat' flow-volume loop.",
+    "In obstructive disease, air trapping increases residual volume (RV) and total lung capacity (TLC) rather than reducing them.",
+    "Normal spirometry and lung volumes with isolated low DLCO is typical of pulmonary vascular disease (e.g., pulmonary hypertension) or early ILD, not an obstructive loop."
+  ],
+  "pearl": "Obstructive loop = scooped-out expiratory curve + FEV1/FVC < 0.70 + increased RV/TLC; Restrictive loop = narrow/tall curve + normal/high FEV1/FVC + decreased TLC."
+}

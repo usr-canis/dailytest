@@ -1,0 +1,24 @@
+{
+  "id": "q-0006",
+  "subject": "Pathology",
+  "topic": "Iron deficiency vs thalassemia trait vs anaemia of chronic disease",
+  "difficulty": "Moderate",
+  "stem": "A 24-year-old asymptomatic woman undergoes a pre-employment complete blood count showing Hb 10.6 g/dL, RBC count 5.9 million/mcL, MCV 62 fL, MCH 19 pg, and normal red cell distribution width (RDW 13.1%). Peripheral smear reveals microcytic hypochromic erythrocytes with target cells. Serum ferritin is 88 ng/mL. Which investigation will confirm the most likely diagnosis?",
+  "image": null,
+  "options": [
+    "Bone marrow Prussian blue iron stain",
+    "Haemoglobin electrophoresis (HPLC) showing elevated HbA2",
+    "Serum erythropoietin level",
+    "Direct antiglobulin (Coombs) test"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Microcytic anaemia with high RBC count (Mentzer index MCV/RBC = 62/5.9 < 13), normal RDW, target cells, and normal ferritin points to beta-thalassemia trait, confirmed by elevated HbA2 (>3.5%).",
+  "why": [
+    "Bone marrow iron stain is the gold standard for iron deficiency anaemia, which here is excluded by normal ferritin (88 ng/mL), high RBC count, and normal RDW.",
+    null,
+    "Serum erythropoietin differentiates polycythaemia vera from secondary erythrocytosis and has no diagnostic role in microcytic anaemia.",
+    "Direct Coombs test diagnoses autoimmune haemolytic anaemia (typically normocytic/macrocytic with spherocytes and elevated reticulocytes), not thalassemia trait."
+  ],
+  "pearl": "Mentzer index (MCV / RBC count in millions) < 13 favours beta-thalassemia trait (normal RDW, elevated HbA2); > 13 favours iron deficiency anaemia (high RDW, low ferritin)."
+}
