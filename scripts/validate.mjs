@@ -6,15 +6,28 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 export const ALLOWED_DIFFICULTIES = new Set(["Moderate", "Hard", "Very hard"]);
+
+export const SUBJECT_ALIASES = {
+  OBG: "Obstetrics and Gynaecology",
+  "Obstetrics and Gynaecology": "Obstetrics and Gynaecology",
+  PSM: "Preventive and Social Medicine",
+  "Preventive and Social Medicine": "Preventive and Social Medicine"
+};
+
+export function normalizeSubject(subj) {
+  return SUBJECT_ALIASES[subj] || subj;
+}
+
 export const FIXED_SUBJECTS = {
   Medicine: 2,
   Surgery: 2,
-  OBG: 1,
-  PSM: 1,
+  "Obstetrics and Gynaecology": 1,
+  "Preventive and Social Medicine": 1,
   Pharmacology: 1,
   Pathology: 1,
   Paediatrics: 1
 };
+
 export const ROTATING_SUBJECTS = [
   "Anatomy",
   "Physiology",
@@ -29,7 +42,13 @@ export const ROTATING_SUBJECTS = [
   "Anaesthesia",
   "Radiology"
 ];
-export const ALL_SUBJECTS = new Set([...Object.keys(FIXED_SUBJECTS), ...ROTATING_SUBJECTS]);
+
+export const ALL_SUBJECTS = new Set([
+  ...Object.keys(FIXED_SUBJECTS),
+  ...ROTATING_SUBJECTS,
+  "OBG",
+  "PSM"
+]);
 
 function isNonEmptyString(val) {
   return typeof val === "string" && val.trim().length > 0;
@@ -42,9 +61,31 @@ function normalizeText(str) {
     .trim();
 }
 
+export function resolveBankQuestions(raw, rootDir = ROOT_DIR) {
+  const rawList = Array.isArray(raw) ? raw : raw?.questions;
+  if (!Array.isArray(rawList)) return null;
+
+  return rawList.map((entry) => {
+    if (typeof entry === "string") {
+      const p = path.resolve(rootDir, entry);
+      return JSON.parse(fs.readFileSync(p, "utf8"));
+    }
+    if (entry && typeof entry === "object" && typeof entry.file === "string" && !entry.stem) {
+      const p = path.resolve(rootDir, entry.file);
+      return JSON.parse(fs.readFileSync(p, "utf8"));
+    }
+    return entry;
+  });
+}
+
 export function validateBankData(raw, rootDir = ROOT_DIR) {
   const errors = [];
-  const questions = Array.isArray(raw) ? raw : raw?.questions;
+  let questions;
+  try {
+    questions = resolveBankQuestions(raw, rootDir);
+  } catch (err) {
+    return { valid: false, errors: [`Failed to load referenced question file: ${err.message}`], count: 0 };
+  }
 
   if (!Array.isArray(questions)) {
     errors.push("Bank JSON must be an array or an object containing a 'questions' array.");
@@ -78,7 +119,7 @@ export function validateBankData(raw, rootDir = ROOT_DIR) {
     if (!isNonEmptyString(q.topic)) {
       errors.push(`${label}: missing or empty 'topic'.`);
     } else if (!q.allowDuplicateTopic) {
-      const topicKey = `${normalizeText(q.subject)}::${normalizeText(q.topic)}`;
+      const topicKey = `${normalizeText(normalizeSubject(q.subject))}::${normalizeText(q.topic)}`;
       if (seenTopics.has(topicKey)) {
         errors.push(`${label}: unintended duplicate topic '${q.topic}' in subject '${q.subject}'.`);
       }
@@ -113,34 +154,25 @@ export function validateBankData(raw, rootDir = ROOT_DIR) {
       errors.push(`${label}: 'trap' (${q.trap}) must differ from 'answer' (${q.answer}).`);
     }
 
-    if (!Array.isArray(q.explanations) || q.explanations.length !== 4) {
-      errors.push(`${label}: 'explanations' must be an array of exactly 4 entries.`);
+    const whyArr = Array.isArray(q.why) ? q.why : q.explanations;
+    if (!Array.isArray(whyArr) || whyArr.length !== 4) {
+      errors.push(`${label}: 'why' (or 'explanations') must be an array of exactly 4 entries.`);
     } else if (Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3) {
-      if (q.explanations[q.answer] !== null) {
-        errors.push(`${label}: 'explanations[${q.answer}]' for the correct answer must be null.`);
+      if (whyArr[q.answer] !== null) {
+        errors.push(`${label}: 'why[${q.answer}]' for the correct answer must be null.`);
       }
       for (let i = 0; i < 4; i++) {
-        if (i !== q.answer && !isNonEmptyString(q.explanations[i])) {
-          errors.push(`${label}: 'explanations[${i}]' for incorrect option must be a non-empty string.`);
+        if (i !== q.answer && !isNonEmptyString(whyArr[i])) {
+          errors.push(`${label}: 'why[${i}]' for incorrect option must be a non-empty string.`);
         }
       }
     }
 
-    if (!isNonEmptyString(q.correctExplanation)) {
-      errors.push(`${label}: missing or empty 'correctExplanation'.`);
-    }
-    if (!isNonEmptyString(q.trapReason)) {
-      errors.push(`${label}: missing or empty 'trapReason'.`);
-    }
-    if (!isNonEmptyString(q.keyPoint)) {
-      errors.push(`${label}: missing or empty 'keyPoint'.`);
+    if (!isNonEmptyString(q.key) && !isNonEmptyString(q.keyPoint)) {
+      errors.push(`${label}: missing or empty 'key' (or 'keyPoint').`);
     }
     if (!isNonEmptyString(q.pearl)) {
       errors.push(`${label}: missing or empty 'pearl'.`);
-    }
-
-    if (!q.metadata || typeof q.metadata !== "object" || Array.isArray(q.metadata)) {
-      errors.push(`${label}: missing 'metadata' object.`);
     }
 
     const genRef = q.imageGenerator || (q.image && typeof q.image === "object" ? q.image.generator : null);
@@ -181,7 +213,6 @@ export function validateBankFile(bankPath = path.join(ROOT_DIR, "bank", "index.j
   return validateBankData(raw, rootDir);
 }
 
-// CLI entrypoint
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const bankArgIdx = process.argv.indexOf("--bank");
   const bankPath = bankArgIdx !== -1 && process.argv[bankArgIdx + 1]

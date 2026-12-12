@@ -1302,6 +1302,10 @@
               ? "status-wrong"
               : "status-unanswered";
 
+          const whyArr = Array.isArray(q.why) ? q.why : (Array.isArray(q.explanations) ? q.explanations : []);
+          const keyText = q.key || q.keyPoint || "";
+          const trapText = q.trapReason || (Number.isInteger(q.trap) && whyArr[q.trap] ? whyArr[q.trap] : "Deliberate distractor.");
+
           const optionsHtml = q.options.map((opt, oIdx) => {
             const isAns = oIdx === q.answer;
             const isSel = oIdx === r.selected;
@@ -1315,8 +1319,8 @@
             if (isSel) badges += '<span class="badge badge-yours">Your Choice</span>';
             if (isTrap) badges += '<span class="badge badge-trap">Trap Option</span>';
 
-            const wrongReason = (!isAns && Array.isArray(q.explanations) && q.explanations[oIdx])
-              ? `<div style="margin-top:6px;font-size:0.84rem;color:var(--text-secondary);">Why wrong: ${escapeHtml(q.explanations[oIdx])}</div>`
+            const wrongReason = (!isAns && whyArr[oIdx])
+              ? `<div style="margin-top:6px;font-size:0.84rem;color:var(--text-secondary);">Why wrong: ${escapeHtml(whyArr[oIdx])}</div>`
               : "";
 
             return `<div class="${cls}"><strong>${OPTION_KEYS[oIdx]}.</strong> ${escapeHtml(opt)} ${badges}${wrongReason}</div>`;
@@ -1338,15 +1342,15 @@
             <div class="analysis-grid">
               <div class="analysis-box">
                 <h4>Correct Answer Explanation</h4>
-                <p>${escapeHtml(q.correctExplanation || "See key learning point.")}</p>
+                <p>${escapeHtml(q.correctExplanation || keyText || "See key learning point.")}</p>
               </div>
               <div class="analysis-box trap-box">
                 <h4>Trap Analysis (Option ${OPTION_KEYS[q.trap] || "?"})</h4>
-                <p>${escapeHtml(q.trapReason || "Deliberate distractor.")}</p>
+                <p>${escapeHtml(trapText)}</p>
               </div>
               <div class="analysis-box">
                 <h4>Key Learning Point</h4>
-                <p>${escapeHtml(q.keyPoint || "")}</p>
+                <p>${escapeHtml(keyText)}</p>
               </div>
               <div class="analysis-box pearl-box">
                 <h4>High-Yield Pearl</h4>

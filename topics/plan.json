@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "targetTotal": 1000,
+  "difficultyTargets": {
+    "Moderate": 0.33,
+    "Hard": 0.54,
+    "Very hard": 0.13
+  },
+  "imageTargetRatio": 0.15,
+  "subjects": {
+    "Medicine": {
+      "weight": 110,
+      "topics": [
+        "Acute ST-elevation myocardial infarction localization and complications",
+        "Hypertrophic cardiomyopathy vs aortic stenosis murmur dynamics",
+        "Infective endocarditis Duke criteria and empiric therapy",
+        "Atrial fibrillation anticoagulation (CHA2DS2-VASc)",
+        "Diabetic ketoacidosis vs HHS fluid and insulin management",
+        "Adrenal insufficiency vs Cushing syndrome workup",
+        "Acute kidney injury fractional excretion of sodium",
+        "Nephritic vs nephrotic syndrome glomerular pathology",
+        "COPD exacerbation and oxygen target",
+        "Pleural effusion Light's criteria",
+        "Cirrhosis spontaneous bacterial peritonitis",
+        "Wilson disease Kayser-Fleischer rings and copper studies",
+        "Systemic lupus erythematosus autoantibody profile",
+        "Rheumatoid arthritis vs osteoarthritis vs gout",
+        "Myasthenia gravis vs Lambert-Eaton myasthenic syndrome",
+        "Guillain-Barre syndrome albuminocytologic dissociation",
+        "Status epilepticus stepwise management",
+        "Acute ischaemic stroke thrombolysis window"
+      ]
+    },
+    "Surgery": {
+      "weight": 100,
+      "topics": [
+        "Tension pneumothorax immediate decompression",
+        "Epidural vs subdural haematoma CT and lucid interval",
+        "Acute cholecystitis Murphy sign and HIDA scan",
+        "Acute pancreatitis Ranson/BISAP and necrosis",
+        "Inguinal vs femoral hernia anatomical landmarks",
+        "Thyroid storm and papillary thyroid carcinoma",
+        "Breast carcinoma BIRADS and sentinel lymph node",
+        "Colorectal carcinoma Dukes/TNM and CEA",
+        "Buerger disease vs atherosclerosis obliterans",
+        "Deep vein thrombosis Wells score and prophylaxis",
+        "Acute mesenteric ischaemia",
+        "Renal cell carcinoma paraneoplastic syndromes",
+        "BPH vs prostate carcinoma management",
+        "Burn resuscitation Parkland formula",
+        "Massive transfusion protocol 1:1:1"
+      ]
+    },
+    "Obstetrics and Gynaecology": {
+      "weight": 85,
+      "topics": [
+        "Pre-eclampsia with severe features and magnesium sulphate",
+        "Placenta previa vs abruptio placentae",
+        "Postpartum haemorrhage uterine atony stepwise management",
+        "Ectopic pregnancy methotrexate criteria",
+        "Gestational trophoblastic disease complete vs partial mole",
+        "PCOS Rotterdam criteria and management",
+        "Cervical carcinoma FIGO staging and HPV",
+        "Endometrial hyperplasia and carcinoma",
+        "Shoulder dystocia McRoberts manoeuvre",
+        "Fetal heart rate decelerations late vs variable"
+      ]
+    },
+    "Preventive and Social Medicine": {
+      "weight": 80,
+      "topics": [
+        "Sensitivity, specificity, PPV, NPV and prevalence effect",
+        "Case-control vs cohort study odds ratio vs relative risk",
+        "Vaccine cold chain and heat-sensitive vs freeze-sensitive vaccines",
+        "Biomedical waste management colour-coded bins",
+        "Epidemic curve point-source vs propagated",
+        "Malaria National Vector Borne Disease Control Programme",
+        "Tuberculosis NTEP regimen and drug resistance",
+        "Maternal mortality ratio and infant mortality rate definitions",
+        "Chi-square vs t-test vs ANOVA selection",
+        "Lead time bias vs length time bias in screening"
+      ]
+    },
+    "Pharmacology": {
+      "weight": 65,
+      "topics": [
+        "Organophosphate poisoning atropine and pralidoxime",
+        "Warfarin vs heparin monitoring and reversal",
+        "Lithium toxicity and drug interactions",
+        "Antiarrhythmic Vaughan Williams classification",
+        "Antitubercular drug adverse effects (INH, rifampicin, ethambutol, PZA)",
+        "Digoxin toxicity precipitating factors and Fab fragments",
+        "Beta-lactamase inhibitors and MRSA coverage",
+        "Dose-response curve potency vs efficacy",
+        "Autonomic receptor agonist/antagonist pressor responses",
+        "Chemotherapy toxicities (cisplatin, doxorubicin, bleomycin)"
+      ]
+    },
+    "Pathology": {
+      "weight": 65,
+      "topics": [
+        "Iron deficiency vs thalassemia trait vs anaemia of chronic disease",
+        "Philadelphia chromosome CML vs leukemoid reaction",
+        "Hodgkin lymphoma Reed-Sternberg cell variants",
+        "Multiple myeloma CRAB criteria and M-spike",
+        "Necrosis types (coagulative, liquefactive, caseous, fat)",
+        "Hypersensitivity reactions Type I–IV mechanisms",
+        "Amyloidosis Congo red apple-green birefringence",
+        "G6PD deficiency Heinz bodies and bite cells",
+        "Nephroblastoma vs neuroblastoma",
+        "Barrett oesophagus metaplasia to adenocarcinoma"
+      ]
+    },
+    "Paediatrics": {
+      "weight": 55,
+      "topics": [
+        "Tetralogy of Fallot hypercyanotic spell management",
+        "Neonatal respiratory distress syndrome vs TTN",
+        "Kawasaki disease diagnostic criteria and IVIG",
+        "Intussusception target sign and pneumatic reduction",
+        "Congenital pyloric stenosis metabolic alkalosis",
+        "Acute epiglottitis vs croup",
+        "Minimal change disease in children",
+        "Neonatal jaundice phototherapy and kernicterus",
+        "Developmental milestones red flags",
+        "SAM WHO management 10 steps"
+      ]
+    },
+    "Anatomy": {
+      "weight": 50,
+      "topics": [
+        "Brachial plexus injuries (Erb vs Klumpke palsy)",
+        "Ulnar nerve claw hand paradox",
+        "Cavernous sinus contents and thrombosis",
+        "Coronary artery dominance and AV node supply",
+        "Portocaval anastomosis sites",
+        "Pelvic floor and pudendal nerve",
+        "Pharyngeal arches derivatives",
+        "Circle of Willis aneurysm sites"
+      ]
+    },
+    "Physiology": {
+      "weight": 45,
+      "topics": [
+        "Oxygen-haemoglobin dissociation curve shifts",
+        "Cardiac cycle Wiggers diagram pressure-volume loop",
+        "Spirometry obstructive vs restrictive flow-volume loop",
+        "Renal clearance and autoregulation",
+        "Action potential cardiac pacemaker vs ventricular myocyte",
+        "Starling forces in capillary exchange",
+        "Acid-base disorders Winter formula",
+        "Neuromuscular junction excitation-contraction coupling"
+      ]
+    },
+    "Biochemistry": {
+      "weight": 45,
+      "topics": [
+        "Rate-limiting enzymes of glycolysis, gluconeogenesis, HMP shunt",
+        "Urea cycle disorders hyperammonaemia",
+        "Glycogen storage diseases (Von Gierke, Pompe, McArdle)",
+        "Vitamin deficiencies (thiamine, niacin, B12, folate, C, D)",
+        "Phenylketonuria and maple syrup urine disease",
+        "Porphyrias acute intermittent porphyria",
+        "Lipoprotein metabolism and familial hypercholesterolaemia",
+        "Lac operon and DNA repair mechanisms"
+      ]
+    },
+    "Microbiology": {
+      "weight": 55,
+      "topics": [
+        "Streptococcus pneumoniae vs viridans",
+        "Staphylococcus aureus toxins and MRSA",
+        "Mycobacterium tuberculosis ZN stain and GeneXpert",
+        "Enteric fever Widal vs blood culture timing",
+        "Malaria Plasmodium falciparum vs vivax",
+        "Aspergillus vs Mucorales angioinvasion",
+        "Hepatitis B serology interpretation",
+        "HIV opportunistic infections by CD4 count"
+      ]
+    },
+    "Forensic Medicine": {
+      "weight": 35,
+      "topics": [
+        "Rigor mortis, algor mortis and postmortem lividity",
+        "Firearm wound entry vs exit characteristics",
+        "Drowning diatoms and Gettler test",
+        "IPC/BNS sections on medical negligence and consent",
+        "Arsenic vs lead vs mercury poisoning",
+        "Hanging vs strangulation hyoid fracture"
+      ]
+    },
+    "ENT": {
+      "weight": 35,
+      "topics": [
+        "Rinne and Weber tuning fork tests",
+        "Otosclerosis Carhart notch audiogram",
+        "Meniere disease endolymphatic hydrops",
+        "Juvenile nasopharyngeal angiofibroma",
+        "Cholesteatoma attic retraction pocket",
+        "Vocal cord palsy positions"
+      ]
+    },
+    "Ophthalmology": {
+      "weight": 35,
+      "topics": [
+        "Acute angle-closure glaucoma vs open-angle",
+        "Optic chiasm bitemporal hemianopia visual fields",
+        "Central retinal artery occlusion cherry-red spot",
+        "Diabetic retinopathy proliferative vs non-proliferative",
+        "Horner syndrome ptosis miosis anhidrosis",
+        "Bacterial vs fungal corneal ulcer"
+      ]
+    },
+    "Orthopaedics": {
+      "weight": 35,
+      "topics": [
+        "Supracondylar humerus fracture Volkmann ischaemia",
+        "Scaphoid fracture avascular necrosis",
+        "Neck of femur fracture Garden classification",
+        "Osteosarcoma sunburst appearance vs Ewing sarcoma",
+        "Compartment syndrome 6 Ps and fasciotomy",
+        "Potts spine cold abscess"
+      ]
+    },
+    "Dermatology": {
+      "weight": 25,
+      "topics": [
+        "Pemphigus vulgaris vs bullous pemphigoid immunofluorescence",
+        "Psoriasis Auspitz sign and Koebner phenomenon",
+        "Leprosy Ridley-Jopling classification and reactions",
+        "Scabies burrow and permethrin",
+        "Stevens-Johnson syndrome vs TEN"
+      ]
+    },
+    "Psychiatry": {
+      "weight": 25,
+      "topics": [
+        "Schizophrenia first-rank symptoms and antipsychotics",
+        "Bipolar disorder mania vs major depressive disorder",
+        "Alcohol withdrawal delirium tremens",
+        "Obsessive-compulsive disorder SSRI and ERP",
+        "Neuroleptic malignant syndrome vs serotonin syndrome"
+      ]
+    },
+    "Anaesthesia": {
+      "weight": 25,
+      "topics": [
+        "Capnography waveforms normal vs bronchospasm vs MH",
+        "Malignant hyperthermia dantrolene",
+        "Mallampati classification and difficult airway",
+        "Local anaesthetic systemic toxicity intralipid",
+        "MAC of inhalational anaesthetics"
+      ]
+    },
+    "Radiology": {
+      "weight": 30,
+      "topics": [
+        "Pneumoperitoneum Rigler sign and air under diaphragm",
+        "Intracranial haemorrhage CT appearance",
+        "Mitral stenosis chest X-ray double density",
+        "Achalasia cardia bird-beak barium swallow",
+        "FAST ultrasound four standard views"
+      ]
+    }
+  }
+}

@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   FIXED_SUBJECTS,
   ROTATING_SUBJECTS,
+  normalizeSubject,
+  resolveBankQuestions,
   validateBankFile
 } from "./validate.mjs";
 
@@ -34,7 +36,7 @@ function getTodayDateString() {
 function hasImage(q) {
   if (!q || !q.image) return false;
   if (typeof q.image === "string") return q.image.trim().length > 0;
-  return Boolean(q.image.src);
+  return Boolean(q.image.src || q.image.generator);
 }
 
 function scoreCandidate(q, diffCounts, imageCount) {
@@ -81,7 +83,9 @@ export function selectDailyQuestions(allQuestions, state) {
   let imageCount = 0;
 
   for (const subject of slotPlan) {
-    const candidates = unused.filter((q) => q.subject === subject && !selectedIds.has(q.id));
+    const candidates = unused.filter(
+      (q) => normalizeSubject(q.subject) === subject && !selectedIds.has(q.id)
+    );
     if (candidates.length === 0) {
       warnings.push(`Missing unused question for subject '${subject}'.`);
       continue;
@@ -102,6 +106,27 @@ export function selectDailyQuestions(allQuestions, state) {
     selected,
     warnings,
     nextRotationIndex: (rotIdx + 1) % 2
+  };
+}
+
+async function materializeQuestionImage(q, rootDir) {
+  if (!q.image || typeof q.image !== "object" || !q.image.generator) {
+    return q;
+  }
+  const genPath = path.resolve(rootDir, q.image.generator);
+  const mod = await import(pathToFileURL(genPath).href);
+  const fnName = q.image.fn || Object.keys(mod).find((k) => typeof mod[k] === "function");
+  if (!fnName || typeof mod[fnName] !== "function") {
+    return q;
+  }
+  const svg = mod[fnName](q.image.params || {});
+  const dataUri = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  return {
+    ...q,
+    image: {
+      src: dataUri,
+      alt: q.image.caption || q.image.alt || "Clinical image"
+    }
   };
 }
 
@@ -136,7 +161,7 @@ function renderHtml(templateStr, payload, archiveList, basePath) {
     .replace('/*__BASE_PATH__*/"."', JSON.stringify(basePath));
 }
 
-export function runBuild({
+export async function runBuild({
   rootDir = ROOT_DIR,
   bankPath = path.join(ROOT_DIR, "bank", "index.json"),
   statePath = path.join(ROOT_DIR, "state", "used.json"),
@@ -152,7 +177,7 @@ export function runBuild({
   }
 
   const rawBank = JSON.parse(fs.readFileSync(bankPath, "utf8"));
-  const allQuestions = Array.isArray(rawBank) ? rawBank : rawBank.questions;
+  const allQuestions = resolveBankQuestions(rawBank, rootDir);
 
   let state = { usedIds: [], rotationIndex: 0, lastBuildDate: null, history: [] };
   if (fs.existsSync(statePath)) {
@@ -162,19 +187,21 @@ export function runBuild({
   const { selected, warnings, nextRotationIndex } = selectDailyQuestions(allQuestions, state);
   warnings.forEach((w) => console.warn(`[WARN] ${w}`));
 
+  const materialized = await Promise.all(selected.map((q) => materializeQuestionImage(q, rootDir)));
+
   const payload = {
     date: dateStr,
     generatedAt: new Date().toISOString(),
     totalExpected: TOTAL_DAILY_QUESTIONS,
-    warning: selected.length === 0 ? "No questions available in the question bank for this date." : null,
-    questions: selected
+    warning: materialized.length === 0 ? "No questions available in the question bank for this date." : null,
+    questions: materialized
   };
 
   const archiveDir = path.join(docsDir, "archive");
   fs.mkdirSync(archiveDir, { recursive: true });
   fs.writeFileSync(path.join(docsDir, ".nojekyll"), "");
 
-  const archiveList = getArchiveEntries(archiveDir, dateStr, selected.length);
+  const archiveList = getArchiveEntries(archiveDir, dateStr, materialized.length);
   const templateStr = fs.readFileSync(templatePath, "utf8");
 
   const rootHtml = renderHtml(templateStr, payload, archiveList, ".");
@@ -210,7 +237,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const outArg = parseArg("--out", null);
   const dateArg = parseArg("--date", getTodayDateString());
 
-  runBuild({
+  await runBuild({
     bankPath: bankArg ? path.resolve(bankArg) : path.join(ROOT_DIR, "bank", "index.json"),
     statePath: stateArg ? path.resolve(stateArg) : path.join(ROOT_DIR, "state", "used.json"),
     docsDir: outArg ? path.resolve(outArg) : path.join(ROOT_DIR, "docs"),

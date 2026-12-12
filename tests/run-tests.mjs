@@ -138,7 +138,7 @@ test("selectDailyQuestions selects 15 questions and covers all 12 rotating subje
   }
 });
 
-test("runBuild generates docs/index.html and docs/archive/YYYY-MM-DD.html with embedded payload and updates state", () => {
+test("runBuild generates docs/index.html and docs/archive/YYYY-MM-DD.html with embedded payload and updates state", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "dailytest-build-"));
   try {
     const bankPath = path.join(tmpDir, "bank.json");
@@ -149,7 +149,7 @@ test("runBuild generates docs/index.html and docs/archive/YYYY-MM-DD.html with e
     fs.writeFileSync(bankPath, JSON.stringify({ version: 1, questions: bank }), "utf8");
     fs.writeFileSync(statePath, JSON.stringify({ usedIds: [], rotationIndex: 0, history: [] }), "utf8");
 
-    const res = runBuild({
+    const res = await runBuild({
       rootDir: ROOT_DIR,
       bankPath,
       statePath,
