@@ -1,0 +1,24 @@
+{
+  "id": "q-0026",
+  "subject": "Medicine",
+  "topic": "Infective endocarditis Duke criteria and empiric therapy",
+  "difficulty": "Hard",
+  "stem": "A 38-year-old man who injects drugs intravenously presents with a 10-day history of high-grade fever, pleuritic chest pain, and productive cough. Chest radiograph shows multiple bilateral cavitary pulmonary nodules. Cardiac auscultation reveals a holosystolic murmur at the left lower sternal border that increases on inspiration (Carvallo sign). Which organism and valve are most commonly implicated?",
+  "image": null,
+  "options": [
+    "Streptococcus viridans; mitral valve",
+    "Staphylococcus aureus; tricuspid valve",
+    "Enterococcus faecalis; aortic valve",
+    "Streptococcus gallolyticus; mitral valve"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Intravenous drug use predisposes to right-sided (tricuspid) infective endocarditis, most commonly caused by Staphylococcus aureus, presenting with septic pulmonary emboli and a Carvallo-positive murmur.",
+  "why": [
+    "Streptococcus viridans typically causes subacute endocarditis on previously damaged left-sided (mitral/aortic) valves following dental procedures.",
+    null,
+    "Enterococcus faecalis typically causes left-sided endocarditis in elderly men following genitourinary instrumentation.",
+    "Streptococcus gallolyticus (formerly S. bovis) is classically associated with left-sided endocarditis and underlying colorectal carcinoma."
+  ],
+  "pearl": "IVDU + septic pulmonary emboli (cavitary lung nodules) + murmur louder on inspiration (Carvallo sign) = Tricuspid valve infective endocarditis due to Staphylococcus aureus."
+}

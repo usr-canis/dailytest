@@ -1,0 +1,24 @@
+{
+  "id": "q-0027",
+  "subject": "Surgery",
+  "topic": "Acute cholecystitis Murphy sign and HIDA scan",
+  "difficulty": "Moderate",
+  "stem": "A 44-year-old woman presents with 24 hours of constant right upper quadrant pain, fever (38.3°C), and inspiratory arrest during deep palpation beneath the right costal margin. Ultrasound shows gallstones, gallbladder wall thickening (5 mm), and pericholecystic fluid, but the findings are considered equivocal by the admitting team. Which test is the gold standard for confirming acute calculous cholecystitis?",
+  "image": null,
+  "options": [
+    "Endoscopic retrograde cholangiopancreatography (ERCP)",
+    "Cholescintigraphy (HIDA scan) showing non-visualization of the gallbladder",
+    "Serum amylase and lipase",
+    "Magnetic resonance cholangiopancreatography (MRCP)"
+  ],
+  "answer": 1,
+  "trap": 3,
+  "key": "Although ultrasound is the initial test of choice, a HIDA scan (cholescintigraphy) showing failure of radiotracer to enter the gallbladder due to cystic duct obstruction is the most accurate (gold standard) diagnostic test for acute cholecystitis.",
+  "why": [
+    "ERCP is an invasive therapeutic procedure for choledocholithiasis or cholangitis, not for diagnosing uncomplicated acute cholecystitis.",
+    null,
+    "Serum amylase and lipase evaluate acute pancreatitis; mild elevations can occur in cholecystitis but are non-diagnostic.",
+    "MRCP is excellent for detecting common bile duct stones (choledocholithiasis) rather than cystic duct patency in acute cholecystitis."
+  ],
+  "pearl": "Acute cholecystitis: Ultrasound = initial test of choice; HIDA scan (non-filling gallbladder at 60 min) = most sensitive/specific gold standard."
+}

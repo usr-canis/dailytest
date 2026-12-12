@@ -1,0 +1,24 @@
+{
+  "id": "q-0030",
+  "subject": "Pharmacology",
+  "topic": "Digoxin toxicity precipitating factors and Fab fragments",
+  "difficulty": "Very hard",
+  "stem": "A 72-year-old woman taking digoxin and furosemide for heart failure with reduced ejection fraction develops nausea, xanthopsia (yellow-green haloes), and bidirectional ventricular tachycardia. Serum potassium is 2.9 mEq/L and serum digoxin is 3.8 ng/mL. Which electrolyte abnormality most strongly potentiated digoxin binding to Na+/K+-ATPase, and what is the definitive antidote?",
+  "image": null,
+  "options": [
+    "Hyperkalaemia; intravenous lidocaine",
+    "Hypokalaemia; digoxin-specific Fab antibody fragments",
+    "Hyponatraemia; intravenous magnesium sulphate",
+    "Hypocalcaemia; haemodialysis"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Hypokalaemia (often loop-diuretic induced) reduces competition at the K+ binding site of Na+/K+-ATPase, markedly increasing digoxin binding and toxicity; life-threatening arrhythmias are treated with digoxin-immune Fab.",
+  "why": [
+    "Hyperkalaemia actually reduces digoxin binding to Na+/K+-ATPase (though acute massive digoxin overdose itself causes hyperkalaemia by blocking Na+/K+ pumps).",
+    null,
+    "Hyponatraemia does not directly potentiate digoxin binding at the K+ site, and magnesium is an adjunct rather than the definitive antidote.",
+    "Digoxin has a very large volume of distribution (~6–7 L/kg) and is NOT effectively cleared by haemodialysis."
+  ],
+  "pearl": "Chronic digoxin toxicity is precipitated by hypokalaemia (furosemide), hypomagnesaemia, hypercalcaemia, and renal failure; antidote = Digoxin-specific Fab fragments (not dialysis)."
+}

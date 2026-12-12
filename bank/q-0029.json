@@ -1,0 +1,24 @@
+{
+  "id": "q-0029",
+  "subject": "Preventive and Social Medicine",
+  "topic": "Vaccine cold chain and heat-sensitive vs freeze-sensitive vaccines",
+  "difficulty": "Moderate",
+  "stem": "During a routine cold-chain audit at a Primary Health Centre, the ice-lined refrigerator (ILR) temperature is recorded at -4°C overnight, freezing several vaccine vials. Which vaccine is MOST sensitive to freezing and should be subjected to the 'shake test' before discarding?",
+  "image": null,
+  "options": [
+    "Oral polio vaccine (OPV)",
+    "Hepatitis B / Pentavalent (DPT-HepB-Hib) vaccine",
+    "Measles-Rubella (MR) lyophilized vaccine",
+    "BCG vaccine"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Adjuvanted subunit/toxoid vaccines (Hepatitis B, DPT, TT/Td, Pentavalent, IPV) are freeze-sensitive and lose potency when frozen; the shake test detects freeze damage.",
+  "why": [
+    "OPV is the most heat-sensitive vaccine and is safely stored at sub-zero temperatures (-20°C) in central stores.",
+    null,
+    "Measles/MR and BCG are live attenuated lyophilized vaccines that are heat-sensitive (once reconstituted) rather than freeze-sensitive.",
+    "BCG is freeze-dried and tolerant of freezing prior to reconstitution."
+  ],
+  "pearl": "Most heat-sensitive = OPV; Most freeze-sensitive = Hepatitis B (and DPT/TT/Pentavalent). Shake test is used ONLY for freeze-sensitive adsorbed vaccines."
+}

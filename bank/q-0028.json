@@ -1,0 +1,24 @@
+{
+  "id": "q-0028",
+  "subject": "Obstetrics and Gynaecology",
+  "topic": "Placenta previa vs abruptio placentae",
+  "difficulty": "Hard",
+  "stem": "A 33-year-old G3P2 woman at 34 weeks of gestation presents with sudden-onset severe, continuous abdominal pain and dark-red vaginal bleeding. Her blood pressure is 162/104 mmHg, pulse is 118/min, and the uterus is tense, tender, and 'woody hard' on palpation with absent fetal heart sounds. Which complication is she at highest immediate risk of developing?",
+  "image": null,
+  "options": [
+    "Placenta accreta spectrum",
+    "Disseminated intravascular coagulation (DIC)",
+    "Vasa previa rupture",
+    "Hyperemesis gravidarum"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Painful third-trimester bleeding with hypertension, a tense 'woody' tender uterus, and fetal demise indicates severe placental abruption, which releases tissue thromboplastin and rapidly triggers DIC.",
+  "why": [
+    "Placenta accreta spectrum is associated with painless placenta previa and prior caesarean scars, not acute painful abruption.",
+    null,
+    "Vasa previa presents with painless bleeding immediately after membrane rupture and rapid fetal bradycardia without a woody tender uterus.",
+    "Hyperemesis gravidarum occurs in the first trimester and is unrelated to third-trimester haemorrhage."
+  ],
+  "pearl": "Placenta previa = Painless, bright-red bleeding, soft uterus, normal FHR; Abruptio placentae = Painful, dark blood, woody tender uterus, fetal distress/demise, high risk of DIC and Couvelaire uterus."
+}
