@@ -1,0 +1,24 @@
+{
+  "id": "q-0046",
+  "subject": "Surgery",
+  "topic": "Acute pancreatitis Ranson/BISAP and necrosis",
+  "difficulty": "Hard",
+  "stem": "A 46-year-old man with gallstone-induced acute pancreatitis has persistent fever (38.9°C) and leukocytosis 18 days after admission. Contrast-enhanced CT of the abdomen reveals >40% pancreatic parenchymal necrosis with gas bubbles ('emphysematous pancreatitis') within the necrotic collection. He is haemodynamically stable on broad-spectrum carbapenems. What is the preferred modern management strategy?",
+  "image": null,
+  "options": [
+    "Immediate open necrosectomy on the day of CT diagnosis",
+    "Step-up approach starting with percutaneous or endoscopic drainage, followed by minimally invasive debridement if needed",
+    "Prophylactic oral fluconazole and observation without drainage",
+    "Total pancreatectomy"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Gas bubbles within pancreatic necrosis indicate infected pancreatic necrosis; the standard of care (PANTER trial) is a 'step-up' approach (percutaneous/endoscopic drainage first) rather than immediate open necrosectomy.",
+  "why": [
+    "Early or immediate open necrosectomy carries significantly higher morbidity, new-onset multiorgan failure, and mortality than a minimally invasive step-up strategy.",
+    null,
+    "Infected pancreatic necrosis (gas on CT) cannot be cured by antibiotics/antifungals alone without source control (drainage/debridement).",
+    "Total pancreatectomy is never indicated for acute necrotizing pancreatitis and causes brittle diabetes and exocrine insufficiency."
+  ],
+  "pearl": "Infected pancreatic necrosis (CT gas bubbles or FNA-proven): Step-up approach (delay intervention ~4 weeks if stable for walled-off necrosis -> percutaneous/EUS drainage -> VARD/endoscopic necrosectomy)."
+}

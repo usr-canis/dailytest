@@ -1,0 +1,24 @@
+{
+  "id": "q-0048",
+  "subject": "Preventive and Social Medicine",
+  "topic": "Biomedical waste management colour-coded bins",
+  "difficulty": "Moderate",
+  "stem": "Under India's Biomedical Waste Management Rules (2016, amended 2018), into which colour-coded container should discarded intravenous tubing, catheters, and urine bags (contaminated recyclable plastic waste) be segregated?",
+  "image": null,
+  "options": [
+    "Yellow non-chlorinated plastic bag",
+    "Red non-chlorinated plastic bag or container",
+    "White translucent puncture-proof container",
+    "Blue cardboard box with blue marking"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Contaminated recyclable plastic waste (IV tubes, catheters, syringes without needles, urine bags, vacutainers) goes into the RED bin for autoclaving/microwaving and recycling.",
+  "why": [
+    "Yellow bags are for anatomical waste, soiled/blood-soaked cotton/gauze, expired cytotoxic drugs, and microbiological laboratory waste (incineration/deep burial).",
+    null,
+    "White puncture-proof containers are strictly for sharps (needles, scalpels, blades, syringes with fixed needles).",
+    "Blue cardboard boxes are for broken/discarded glassware and metallic body implants."
+  ],
+  "pearl": "BMW Rules 2016: Yellow = anatomical/soiled/cytotoxic/microbiology; Red = contaminated recyclable plastics (tubing, catheters, syringes without needles); White = sharps; Blue = glassware & metallic implants."
+}

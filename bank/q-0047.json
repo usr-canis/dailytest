@@ -1,0 +1,24 @@
+{
+  "id": "q-0047",
+  "subject": "Obstetrics and Gynaecology",
+  "topic": "Ectopic pregnancy methotrexate criteria",
+  "difficulty": "Very hard",
+  "stem": "A 28-year-old woman at 6 weeks amenorrhoea presents with mild spotting and right lower quadrant discomfort. She is haemodynamically stable (BP 118/74 mmHg, HR 76/min). Transvaginal ultrasound shows an empty uterus and a 2.8 cm right adnexal mass with NO fetal cardiac activity and NO free fluid in the pouch of Douglas. Serum beta-hCG is 2,400 mIU/mL, and renal/liver function tests and CBC are normal. Which finding, if present, would be an ABSOLUTE contraindication to single-dose methotrexate therapy?",
+  "image": null,
+  "options": [
+    "Serum beta-hCG of 2,400 mIU/mL",
+    "Adnexal mass diameter of 2.8 cm",
+    "Active breastfeeding or immunodeficiency",
+    "History of one prior ectopic pregnancy"
+  ],
+  "answer": 2,
+  "trap": 0,
+  "key": "Absolute contraindications to methotrexate for ectopic pregnancy include haemodynamic instability, ruptured ectopic, intrauterine pregnancy, breastfeeding, immunodeficiency, severe hepatic/renal/haematological disease, and active peptic ulcer.",
+  "why": [
+    "Serum beta-hCG < 5,000 mIU/mL is favourable for methotrexate; >5,000 mIU/mL is a relative (not absolute) contraindication.",
+    "An unruptured adnexal mass < 3.5 cm (without fetal cardiac activity) meets ideal criteria for medical management with methotrexate.",
+    null,
+    "A prior ectopic pregnancy is a risk factor for recurrence, not a contraindication to methotrexate."
+  ],
+  "pearl": "Methotrexate for ectopic pregnancy: Ideal = stable, unruptured, <3.5 cm, no cardiac activity, beta-hCG <5,000. Absolute contraindications = instability/rupture, breastfeeding, immunodeficiency, renal/hepatic failure."
+}

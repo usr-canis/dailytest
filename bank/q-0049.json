@@ -1,0 +1,24 @@
+{
+  "id": "q-0049",
+  "subject": "Pharmacology",
+  "topic": "Lithium toxicity and drug interactions",
+  "difficulty": "Hard",
+  "stem": "A 41-year-old woman with bipolar I disorder stably maintained on lithium carbonate (serum lithium 0.8 mEq/L) is started on a new medication for hypertension and knee osteoarthritis. Two weeks later, she presents with coarse hand tremors, ataxia, dysarthria, and confusion; serum lithium is 2.6 mEq/L. Which drug class is MOST likely to precipitate lithium toxicity by increasing proximal tubular sodium and lithium reabsorption?",
+  "image": null,
+  "options": [
+    "Loop diuretics (furosemide) alone",
+    "Thiazide diuretics (hydrochlorothiazide) and NSAIDs",
+    "Acetazolamide",
+    "Aminophylline"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Thiazide diuretics cause volume depletion and compensatory upregulation of proximal convoluted tubule Na+ (and Li+) reabsorption, while NSAIDs reduce renal prostaglandin-mediated GFR—both markedly raise serum lithium.",
+  "why": [
+    "Loop diuretics have a weaker and more variable effect on lithium clearance than thiazides, which act distally and drive strong proximal Na+/Li+ reabsorption.",
+    null,
+    "Acetazolamide (carbonic anhydrase inhibitor) acts in the proximal tubule to inhibit Na+ reabsorption and actually INCREASES lithium excretion.",
+    "Aminophylline/theophylline increases renal blood flow and GFR, thereby enhancing lithium excretion rather than causing toxicity."
+  ],
+  "pearl": "Drugs that INCREASE lithium levels (precipitate toxicity): Thiazides > Loop diuretics, NSAIDs (except sulindac/aspirin minimally), ACE inhibitors/ARBs, and dehydration/hyponatraemia."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0050",
+  "subject": "Medicine",
+  "topic": "Diabetic ketoacidosis vs HHS fluid and insulin management",
+  "difficulty": "Hard",
+  "stem": "A 24-year-old man with type 1 diabetes presents with vomiting, Kussmaul breathing, blood glucose 490 mg/dL, arterial pH 7.12, HCO3- 9 mEq/L, positive serum ketones, and serum potassium 3.1 mEq/L. After starting 0.9% normal saline resuscitation, what is the most appropriate next step regarding insulin and potassium?",
+  "image": null,
+  "options": [
+    "Start IV regular insulin bolus and infusion immediately, then recheck potassium in 2 hours",
+    "Hold insulin, administer IV potassium chloride to raise K+ >=3.3 mEq/L first, then start IV regular insulin",
+    "Administer IV sodium bicarbonate 100 mEq immediately",
+    "Start subcutaneous basal glargine insulin and oral potassium"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "In DKA with initial serum K+ < 3.3 mEq/L, insulin MUST be delayed until IV potassium replacement brings K+ >= 3.3 mEq/L to prevent life-threatening hypokalaemic arrhythmias.",
+  "why": [
+    "Starting insulin when K+ is already < 3.3 mEq/L drives potassium rapidly intracellularly, risking fatal hypokalaemia and ventricular arrhythmias.",
+    null,
+    "Sodium bicarbonate is NOT indicated in DKA when arterial pH is >= 6.9 (it worsens hypokalaemia, cerebral oedema risk, and paradoxical CNS acidosis).",
+    "Subcutaneous basal insulin is inappropriate for acute DKA resuscitation; IV regular insulin is used once K+ >= 3.3 mEq/L."
+  ],
+  "pearl": "DKA K+ rule: K+ < 3.3 mEq/L -> Hold insulin, give IV KCl first; K+ 3.3–5.2 -> Give insulin + add KCl (20–30 mEq/L) to fluids; K+ > 5.2 -> Give insulin, hold KCl and monitor every 2h."
+}
