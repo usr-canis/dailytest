@@ -1,19 +1,50 @@
 # Project Progress
 
-## Status Summary
+## Question Bank Milestone (25 / 1,000 — 2.5%)
 
-- **Infrastructure Completion:** Complete (`bank/index.json`, `state/used.json`, `scripts/validate.mjs`, `scripts/build.mjs`, `template/index.html`, `tests/run-tests.mjs`, `.github/workflows/daily.yml`)
-- **Website Feature Completion:** Complete (F1/pixel dark UI, 15-question interface, 60s lap timer with auto-submit/auto-advance, forward-only locking, +4/-1/0 scoring, SVG results dashboard, trap analysis & explanations, archive selector, `localStorage` review mode, print styles, empty/error/missing-image states, responsive layout)
-- **Validation Status:** Passing (`npm run validate` verified `bank/index.json`; `npm test` 4/4 tests passing)
-- **GitHub Actions Status:** Passing (Run `#49005508511` on `Daily NEET PG Mock Build & Deploy` succeeded in 17s; scheduled daily at `00:30 UTC` / `06:00 IST` + `workflow_dispatch`)
-- **Last Successful Build:** `2026-12-12` (Workflow run `49005508511`)
-- **GitHub Pages URL:** https://usr-canis.github.io/dailytest/ (verified HTTP 200 on root and `/archive/2026-12-12.html`, desktop & mobile)
+- **Total Question Count:** 25
+- **Questions Added This Session:** 25 (`q-0001`–`q-0025`)
+- **Last Question ID:** `q-0025`
+- **Next Unused Topic:** `Infective endocarditis Duke criteria and empiric therapy` (Medicine)
+- **Image-Based Questions:** 4 (16.0%: `q-0001`, `q-0009`, `q-0013`, `q-0020`)
+- **Topics Completed:** 25 (across all 19 NEET PG subjects)
+- **Topics Remaining in `topics/plan.json`:** 147 planned topic stems (975 questions remaining to reach 1,000 target)
 
-## Remaining Issues
+### Subject-Wise Distribution
 
-- `bank/index.json` currently contains `0` questions (per task rule: do not create new questions). The website renders its empty-bank state until questions are added.
+| Subject | Count |
+|---|---:|
+| Medicine | 3 |
+| Surgery | 2 |
+| Obstetrics and Gynaecology | 2 |
+| Preventive and Social Medicine | 2 |
+| Pharmacology | 2 |
+| Pathology | 1 |
+| Paediatrics | 1 |
+| Anatomy | 1 |
+| Physiology | 1 |
+| Biochemistry | 1 |
+| Microbiology | 1 |
+| Forensic Medicine | 1 |
+| ENT | 1 |
+| Ophthalmology | 1 |
+| Orthopaedics | 1 |
+| Dermatology | 1 |
+| Psychiatry | 1 |
+| Anaesthesia | 1 |
+| Radiology | 1 |
 
-## Next Steps
+### Difficulty-Wise Distribution
 
-1. Populate `bank/index.json` with validated NEET PG questions (at least 15 across the 7 fixed + 12 rotating subjects for a full daily mock).
-2. Trigger `Daily NEET PG Mock Build & Deploy` (or wait for the `00:30 UTC` cron) to publish the first populated 15-question mock.
+| Difficulty | Count | Share |
+|---|---:|---:|
+| Moderate | 9 | 36.0% |
+| Hard | 13 | 52.0% |
+| Very hard | 3 | 12.0% |
+
+## Infrastructure & Deployment
+
+- **Validation Status:** Passing (`node scripts/validate.mjs` — 25/25 verified; `npm test` — 4/4 passed)
+- **GitHub Actions Status:** Passing (`Daily NEET PG Mock Build & Deploy` run `49005508511`)
+- **Last Successful Build:** `2026-12-12`
+- **GitHub Pages URL:** https://usr-canis.github.io/dailytest/
