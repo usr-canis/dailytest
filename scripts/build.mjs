@@ -120,7 +120,7 @@ async function materializeQuestionImage(q, rootDir) {
     return q;
   }
   const svg = mod[fnName](q.image.params || {});
-  const dataUri = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  const dataUri = `data:image/svg+xml;base64,${Buffer.from(svg, "utf8").toString("base64")}`;
   return {
     ...q,
     image: {
@@ -182,6 +182,16 @@ export async function runBuild({
   let state = { usedIds: [], rotationIndex: 0, lastBuildDate: null, history: [] };
   if (fs.existsSync(statePath)) {
     state = JSON.parse(fs.readFileSync(statePath, "utf8"));
+  }
+
+  // Make same-day rebuilds idempotent so re-running the workflow on the same date doesn't double-consume questions
+  if (state.lastBuildDate === dateStr && Array.isArray(state.history)) {
+    const prevToday = state.history.find((h) => h.date === dateStr);
+    if (prevToday && Array.isArray(prevToday.ids)) {
+      const prevSet = new Set(prevToday.ids);
+      state.usedIds = (state.usedIds || []).filter((id) => !prevSet.has(id));
+      state.rotationIndex = ((state.rotationIndex || 0) + 1) % 2;
+    }
   }
 
   const { selected, warnings, nextRotationIndex } = selectDailyQuestions(allQuestions, state);
