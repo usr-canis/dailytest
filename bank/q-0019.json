@@ -1,0 +1,24 @@
+{
+  "id": "q-0019",
+  "subject": "Radiology",
+  "topic": "Pneumoperitoneum Rigler sign and air under diaphragm",
+  "difficulty": "Moderate",
+  "stem": "A 55-year-old man with chronic NSAID use presents with sudden severe epigastric pain and board-like abdominal rigidity. He is haemodynamically stable but too ill to stand or sit upright for an erect chest radiograph. Which radiographic view is the most sensitive alternative to detect small amounts of free intraperitoneal air?",
+  "image": null,
+  "options": [
+    "Supine anteroposterior abdominal radiograph",
+    "Left lateral decubitus abdominal radiograph",
+    "Right lateral decubitus abdominal radiograph",
+    "Prone pelvic radiograph"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "When a patient cannot stand for an erect chest X-ray, a left lateral decubitus radiograph allows free air to rise over the right lobe of the liver (between liver and lateral abdominal wall), avoiding confusion with the gastric bubble.",
+  "why": [
+    "A supine radiograph is much less sensitive for small pneumoperitoneum, though large amounts may show Rigler's double-wall sign or falciform ligament sign.",
+    null,
+    "In a right lateral decubitus view, free air rises to the left flank where it can be confused with gas in the gastric fundus or splenic flexure.",
+    "Prone pelvic radiographs do not position the highest point of the peritoneal cavity over a homogeneous solid organ like the liver."
+  ],
+  "pearl": "Pneumoperitoneum imaging: Erect chest X-ray (crescent under right hemidiaphragm) is first-line; if unable to stand, order a LEFT lateral decubitus view (air outlines the liver edge)."
+}

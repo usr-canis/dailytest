@@ -1,0 +1,24 @@
+{
+  "id": "q-0016",
+  "subject": "Dermatology",
+  "topic": "Pemphigus vulgaris vs bullous pemphigoid immunofluorescence",
+  "difficulty": "Hard",
+  "stem": "A 46-year-old man presents with painful oral mucosal erosions followed by flaccid blisters over the trunk and scalp that rupture easily, leaving raw denuded areas. Firm tangential pressure on perilesional skin induces epidermal shearing. Skin biopsy shows suprabasal acantholysis with a 'row of tombstones' appearance. What will direct immunofluorescence (DIF) of perilesional skin demonstrate?",
+  "image": null,
+  "options": [
+    "Linear IgG and C3 deposition along the dermoepidermal junction",
+    "Intercellular (fish-net) IgG and C3 deposition within the epidermis",
+    "Granular IgA deposition at the tips of dermal papillae",
+    "Subepidermal split with eosinophilic infiltrate and no IgG"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Pemphigus vulgaris (flaccid bullae, Nikolsky positive, oral lesions, suprabasal acantholysis) shows intercellular ('fish-net' / 'chicken-wire') IgG against desmoglein-3/1 on DIF.",
+  "why": [
+    "Linear IgG and C3 along the basement membrane zone (dermoepidermal junction) is seen in bullous pemphigoid, which presents in older adults with tense bullae, negative Nikolsky sign, and rare oral involvement.",
+    null,
+    "Granular IgA at dermal papillae tips is diagnostic of dermatitis herpetiformis (associated with coeliac disease).",
+    "Subepidermal split with eosinophils describes bullous pemphigoid on H&E, not pemphigus vulgaris DIF."
+  ],
+  "pearl": "Pemphigus vulgaris = Desmoglein 3/1 -> Suprabasal acantholysis -> 'Fish-net' intercellular IgG -> Oral lesions + Nikolsky (+); Bullous pemphigoid = BP180/BP230 -> Linear BMZ IgG -> Tense bullae."
+}

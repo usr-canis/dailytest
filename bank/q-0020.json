@@ -1,0 +1,32 @@
+{
+  "id": "q-0020",
+  "subject": "Medicine",
+  "topic": "Hyperkalaemia ECG changes and emergency stabilization",
+  "difficulty": "Very hard",
+  "stem": "A 64-year-old man with Stage 5 chronic kidney disease who missed two haemodialysis sessions presents with generalized weakness. His serum potassium is 7.6 mEq/L and his rhythm strip is shown. What is the most appropriate FIRST step in emergency management?",
+  "image": {
+    "generator": "images/ecg.js",
+    "fn": "generateEcgSvg",
+    "params": {
+      "pattern": "hyperkalemia",
+      "label": "Rhythm Strip: Tall Peaked T Waves & Widened QRS"
+    },
+    "caption": "ECG demonstrating tall, tented T waves and QRS widening."
+  },
+  "options": [
+    "Intravenous regular insulin 10 units with 25 g dextrose",
+    "Intravenous calcium gluconate 10% (10 mL over 2–3 minutes)",
+    "Nebulized salbutamol 10 mg",
+    "Oral sodium polystyrene sulfonate"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "In severe hyperkalaemia with ECG changes (peaked T waves, widened QRS), IV calcium gluconate is given FIRST to immediately stabilize the cardiac membrane threshold potential.",
+  "why": [
+    "IV insulin + dextrose shifts potassium intracellularly within 15–30 minutes, but does not provide immediate (<3 min) myocardial membrane protection against ventricular fibrillation.",
+    null,
+    "Nebulized salbutamol also shifts potassium intracellularly (onset ~15–30 min) as an adjunct, not first-line membrane stabilization.",
+    "Potassium-binding resins act slowly in the GI tract over hours and are never first-line in hyperkalaemic emergencies."
+  ],
+  "pearl": "Hyperkalaemia emergency order: (1) Stabilize myocardium -> IV Calcium gluconate; (2) Shift K+ into cells -> Insulin+Dextrose, Salbutamol, NaHCO3; (3) Remove K+ -> Loop diuretics, binders, or haemodialysis."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0017",
+  "subject": "Psychiatry",
+  "topic": "Neuroleptic malignant syndrome vs serotonin syndrome",
+  "difficulty": "Hard",
+  "stem": "A 31-year-old man with acute mania is started on intramuscular haloperidol. Three days later, he develops a temperature of 40.2°C, fluctuating blood pressure, profuse diaphoresis, mutism, and generalized 'lead-pipe' rigidity. Serum creatine kinase is 18,400 U/L. After discontinuing haloperidol and initiating aggressive IV hydration, which pharmacotherapy is most appropriate?",
+  "image": null,
+  "options": [
+    "Cyproheptadine",
+    "Dantrolene and/or bromocriptine",
+    "Benztropine",
+    "Flumazenil"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Neuroleptic malignant syndrome (NMS) presents with fever, autonomic instability, 'lead-pipe' rigidity, and markedly elevated CK after dopamine receptor blockade; treatment is stopping the antipsychotic plus dantrolene/bromocriptine.",
+  "why": [
+    "Cyproheptadine (5-HT2 antagonist) is the antidote for serotonin syndrome, which is distinguished by hyperreflexia, inducible/spontaneous clonus, and mydriasis rather than lead-pipe rigidity.",
+    null,
+    "Benztropine treats acute dystonia and parkinsonism, not life-threatening NMS.",
+    "Flumazenil reverses benzodiazepine overdose and can precipitate seizures; it has no role in NMS."
+  ],
+  "pearl": "NMS = Dopamine blockade -> 'Lead-pipe' rigidity + high CK -> Bromocriptine (D2 agonist) + Dantrolene; Serotonin syndrome = 5-HT excess -> Clonus + hyperreflexia -> Cyproheptadine."
+}

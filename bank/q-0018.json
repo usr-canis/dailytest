@@ -1,0 +1,24 @@
+{
+  "id": "q-0018",
+  "subject": "Anaesthesia",
+  "topic": "Malignant hyperthermia dantrolene",
+  "difficulty": "Moderate",
+  "stem": "Ten minutes after induction of general anaesthesia with sevoflurane and succinylcholine for an elective appendicectomy, a 19-year-old man develops masseter muscle rigidity, sinus tachycardia (HR 146/min), and a rapid rise in end-tidal CO2 from 36 to 68 mmHg despite increased minute ventilation. What is the single most important immediate pharmacological intervention?",
+  "image": null,
+  "options": [
+    "Intravenous succinylcholine repeat dose",
+    "Intravenous dantrolene sodium",
+    "Intravenous atropine",
+    "Intravenous neostigmine"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "Unexplained rapid rise in ETCO2 with masseter spasm and tachycardia after succinylcholine/volatile anaesthetics is malignant hyperthermia, treated immediately by stopping triggering agents and giving IV dantrolene.",
+  "why": [
+    "Succinylcholine is a classic trigger of malignant hyperthermia; repeating it would fatally worsen sarcoplasmic reticulum calcium release.",
+    null,
+    "Atropine worsens tachycardia and hyperthermia by blocking sweating and vagal tone.",
+    "Neostigmine reverses non-depolarizing neuromuscular blockers and has no effect on ryanodine receptor (RYR1)-mediated calcium release."
+  ],
+  "pearl": "Earliest sign of malignant hyperthermia under anaesthesia = unexplained rise in ETCO2 (hypercapnia); definitive antidote = IV dantrolene (blocks RYR1 Ca2+ release)."
+}
