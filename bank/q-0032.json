@@ -1,0 +1,24 @@
+{
+  "id": "q-0032",
+  "subject": "Paediatrics",
+  "topic": "Kawasaki disease diagnostic criteria and IVIG",
+  "difficulty": "Moderate",
+  "stem": "A 3-year-old boy presents with 6 days of high-grade unremitting fever, bilateral non-purulent bulbar conjunctivitis, strawberry tongue with cracked red lips, unilateral cervical lymphadenopathy (2 cm), and oedema of the hands and feet. What is the most appropriate treatment to prevent the most dreaded long-term complication?",
+  "image": null,
+  "options": [
+    "Oral prednisolone monotherapy for 4 weeks",
+    "High-dose intravenous immunoglobulin (IVIG) plus high-dose oral aspirin",
+    "Intravenous ceftriaxone for 10 days",
+    "Intramuscular benzathine penicillin"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Kawasaki disease (fever >=5 days + >=4 CRASH criteria) is treated within 10 days of onset with IVIG (2 g/kg) and aspirin to prevent coronary artery aneurysms.",
+  "why": [
+    "Systemic corticosteroids alone are not first-line monotherapy and were historically associated with higher aneurysm rates unless added as adjuncts in IVIG-resistant cases.",
+    null,
+    "Kawasaki disease is a medium-vessel vasculitis, not a bacterial infection; antibiotics do not prevent coronary aneurysms.",
+    "Benzathine penicillin treats streptococcal pharyngitis / rheumatic fever prophylaxis, not Kawasaki disease."
+  ],
+  "pearl": "Kawasaki disease = Fever >=5 days + CRASH (Conjunctivitis, Rash, Adenopathy, Strawberry tongue/lips, Hand-foot swelling). Treat with IVIG + Aspirin (rare paediatric indication where aspirin is used despite Reye risk)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0035",
+  "subject": "Biochemistry",
+  "topic": "Urea cycle disorders hyperammonaemia",
+  "difficulty": "Hard",
+  "stem": "A full-term male neonate becomes lethargic, refuses feeds, and develops tachypnoea with respiratory alkalosis 36 hours after birth. Plasma ammonia is markedly elevated (780 mcmol/L), plasma citrulline is low, and urine orotic acid is markedly elevated. Which enzyme is deficient?",
+  "image": null,
+  "options": [
+    "Carbamoyl phosphate synthetase I (CPS I)",
+    "Ornithine transcarbamylase (OTC)",
+    "Argininosuccinate synthetase",
+    "Arginase"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Ornithine transcarbamylase (OTC) deficiency (X-linked recessive) causes hyperammonaemia, low citrulline, and shunting of accumulated carbamoyl phosphate into pyrimidine synthesis, producing elevated urine orotic acid.",
+  "why": [
+    "CPS I deficiency also causes severe neonatal hyperammonaemia and low citrulline, but carbamoyl phosphate is not formed, so urine orotic acid is LOW/normal.",
+    null,
+    "Argininosuccinate synthetase deficiency (citrullinaemia) causes markedly ELEVATED plasma citrulline.",
+    "Arginase deficiency presents later in childhood with spastic diplegia, elevated arginine, and milder hyperammonaemia."
+  ],
+  "pearl": "OTC deficiency = most common urea cycle disorder, X-linked recessive, Hyperammonaemia + High urine orotic acid + Low citrulline (vs CPS-I deficiency = Low/normal orotic acid)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "q-0033",
+  "subject": "Anatomy",
+  "topic": "Cavernous sinus contents and thrombosis",
+  "difficulty": "Hard",
+  "stem": "A 26-year-old man squeezes a furuncle on his upper lip ('danger area of the face') and 3 days later develops high fever, periorbital oedema, proptosis, and isolated paralysis of ipsilateral eye abduction on lateral gaze. Which cranial nerve is most likely affected first because of its unique anatomical position within the cavernous sinus?",
+  "image": null,
+  "options": [
+    "Oculomotor nerve (CN III)",
+    "Abducens nerve (CN VI)",
+    "Trochlear nerve (CN IV)",
+    "Ophthalmic division of trigeminal nerve (V1)"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "CN VI (abducens nerve) lies freely within the lumen of the cavernous sinus alongside the internal carotid artery, making it the first nerve affected in cavernous sinus thrombosis.",
+  "why": [
+    "CN III lies in the lateral dural wall of the cavernous sinus, so it is usually involved after CN VI and causes ptosis, mydriasis, and 'down-and-out' gaze.",
+    null,
+    "CN IV also courses in the lateral dural wall of the cavernous sinus (superior orbital fissure) and causes vertical diplopia.",
+    "V1 (ophthalmic) and V2 (maxillary) lie in the lateral dural wall of the cavernous sinus, causing facial sensory loss rather than isolated abduction palsy."
+  ],
+  "pearl": "Cavernous sinus contents: Lateral wall (top to bottom) = CN III, IV, V1, V2; Inside the sinus = Internal carotid artery + CN VI (abducens -> earliest palsy in cavernous sinus thrombosis)."
+}

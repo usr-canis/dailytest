@@ -1,0 +1,24 @@
+{
+  "id": "q-0034",
+  "subject": "Physiology",
+  "topic": "Oxygen-haemoglobin dissociation curve shifts",
+  "difficulty": "Moderate",
+  "stem": "A mountaineer ascends rapidly to 4,500 metres altitude and develops compensatory hyperventilation and respiratory alkalosis. Over the next 48 hours, erythrocyte synthesis of 2,3-bisphosphoglycerate (2,3-BPG) increases. Which combination of factors shifts the oxygen-haemoglobin dissociation curve to the RIGHT (increasing P50 and facilitating oxygen unloading to tissues)?",
+  "image": null,
+  "options": [
+    "Decreased H+ (alkalosis), decreased temperature, decreased 2,3-BPG",
+    "Increased H+ (acidosis), increased PaCO2, increased temperature, increased 2,3-BPG",
+    "Fetal haemoglobin (HbF) and carbon monoxide poisoning",
+    "Methaemoglobinaemia and hypothermia"
+  ],
+  "answer": 1,
+  "trap": 2,
+  "key": "CADET, face RIGHT! Increased CO2, Acid (low pH / high H+), 2,3-DPG/BPG, Exercise, and Temperature shift the O2-Hb dissociation curve to the right, decreasing Hb affinity for O2.",
+  "why": [
+    "Alkalosis, hypothermia, and low 2,3-BPG (e.g., stored banked blood) shift the curve to the LEFT, increasing O2 affinity and impairing tissue unloading.",
+    null,
+    "HbF (binds 2,3-BPG poorly) and carbon monoxide (stabilizes R-state) both shift the curve sharply to the LEFT.",
+    "Methaemoglobin (Fe3+) and hypothermia shift the curve to the LEFT."
+  ],
+  "pearl": "CADET, face RIGHT: CO2, Acid (H+), 2,3-DPG, Exercise, Temperature -> Right shift (higher P50, easier O2 delivery). Left shift = HbF, CO, MetHb, Alkalosis, Hypothermia."
+}

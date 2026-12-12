@@ -1,0 +1,24 @@
+{
+  "id": "q-0031",
+  "subject": "Pathology",
+  "topic": "Philadelphia chromosome CML vs leukemoid reaction",
+  "difficulty": "Hard",
+  "stem": "A 52-year-old man presents with fatigue, early satiety, and massive splenomegaly extending 10 cm below the left costal margin. Complete blood count shows WBC 118,000/mm3 with a full spectrum of myeloid precursors (myelocytes, metamyelocytes, bands, neutrophils) and basophilia (6%). Which finding reliably distinguishes this condition from a reactive leukemoid reaction?",
+  "image": null,
+  "options": [
+    "High leukocyte alkaline phosphatase (LAP) score",
+    "Low leukocyte alkaline phosphatase (LAP) score and t(9;22)(q34;q11) BCR-ABL1",
+    "Toxic granulations and Döhle bodies in neutrophils",
+    "Absence of basophilia and eosinophilia"
+  ],
+  "answer": 1,
+  "trap": 0,
+  "key": "Chronic myeloid leukaemia (CML) is characterized by t(9;22) BCR-ABL1 (Philadelphia chromosome), basophilia, and a LOW LAP score, whereas a leukemoid reaction has a HIGH LAP score.",
+  "why": [
+    "A high LAP score is seen in a reactive leukemoid reaction (and polycythaemia vera), NOT in CML where neoplastic neutrophils are deficient in alkaline phosphatase.",
+    null,
+    "Toxic granulations and Döhle bodies are reactive features of severe bacterial infection / leukemoid reaction.",
+    "Basophilia and eosinophilia are hallmark features of CML; their absence points toward a reactive leukemoid reaction."
+  ],
+  "pearl": "CML = Low LAP score + basophilia + massive splenomegaly + t(9;22) BCR-ABL1; Leukemoid reaction = High LAP score + toxic granulations + Dohle bodies."
+}
