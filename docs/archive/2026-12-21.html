@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX PG // Daily NEET PG Mock</title>
+  <style>
+    :root {
+      --bg-carbon: #090a0f;
+      --bg-asphalt: #11131a;
+      --bg-pit: #181b24;
+      --bg-elevated: #202430;
+      --border-subtle: #2a2f3e;
+      --border-bright: #3c4358;
+      --f1-red: #e10600;
+      --f1-red-glow: rgba(225, 6, 0, 0.25);
+      --telemetry-cyan: #00e5ff;
+      --sector-green: #00d26a;
+      --caution-amber: #ffb800;
+      --text-primary: #f4f6fa;
+      --text-secondary: #a7b0c2;
+      --text-muted: #6f788c;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --pixel-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-carbon);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle pixel-grid racing background */
+    body {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Top racing telemetry bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      border-top: 4px solid var(--f1-red);
+      box-shadow: var(--pixel-shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pixel-flag {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      border: 2px solid var(--border-bright);
+      flex-shrink: 0;
+    }
+
+    .pixel-flag span:nth-child(odd) { background: #fff; }
+    .pixel-flag span:nth-child(even) { background: #111; }
+    .pixel-flag span:nth-child(4n+2),
+    .pixel-flag span:nth-child(4n+4) { background: #111; }
+    .pixel-flag span:nth-child(4n+1),
+    .pixel-flag span:nth-child(4n+3) { background: #fff; }
+    /* True checkerboard rows */
+    .pixel-flag span:nth-child(5),
+    .pixel-flag span:nth-child(7),
+    .pixel-flag span:nth-child(13),
+    .pixel-flag span:nth-child(15) { background: #111; }
+    .pixel-flag span:nth-child(6),
+    .pixel-flag span:nth-child(8),
+    .pixel-flag span:nth-child(14),
+    .pixel-flag span:nth-child(16) { background: #fff; }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-bright);
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .pill--accent {
+      border-color: var(--f1-red);
+      color: #ff6b66;
+    }
+
+    select.archive-select {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--bg-pit);
+      color: var(--text-primary);
+      border: 1px solid var(--border-bright);
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border: 2px solid var(--border-bright);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--telemetry-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--f1-red);
+      border-color: #ff4742;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #ff1e17;
+      border-color: #ff736e;
+    }
+
+    .btn-secondary {
+      background: var(--bg-pit);
+      border-color: var(--border-bright);
+    }
+
+    /* Card containers */
+    .panel {
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      box-shadow: var(--pixel-shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Start / Empty / Error screens */
+    .hero-title {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      max-width: 68ch;
+      margin-bottom: 20px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .rule-box {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--telemetry-cyan);
+      padding: 12px 14px;
+    }
+
+    .rule-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .rule-value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Telemetry Sector Progress Bar */
+    .telemetry-bar {
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .telemetry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      background: var(--bg-pit);
+      border: 2px solid var(--sector-green);
+      color: var(--sector-green);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .timer-box.warning {
+      border-color: var(--caution-amber);
+      color: var(--caution-amber);
+    }
+
+    .timer-box.danger {
+      border-color: var(--f1-red);
+      color: #ff5b56;
+      animation: pulse-danger 0.8s infinite alternate;
+    }
+
+    @keyframes pulse-danger {
+      from { box-shadow: 0 0 0 rgba(225, 6, 0, 0); }
+      to { box-shadow: 0 0 14px var(--f1-red-glow); }
+    }
+
+    .sector-track {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 4px;
+    }
+
+    .sector-pip {
+      height: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sector-pip.done {
+      background: var(--telemetry-cyan);
+      border-color: var(--telemetry-cyan);
+    }
+
+    .sector-pip.active {
+      background: var(--f1-red);
+      border-color: #ff6b66;
+    }
+
+    .timer-bar-wrap {
+      height: 4px;
+      background: var(--bg-elevated);
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--sector-green);
+      width: 100%;
+      transition: width 0.25s linear, background-color 0.2s ease;
+    }
+
+    /* Question Panel */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-bright);
+      color: var(--telemetry-cyan);
+    }
+
+    .tag--diff-Moderate { color: var(--sector-green); border-color: rgba(0, 210, 106, 0.45); }
+    .tag--diff-Hard { color: var(--caution-amber); border-color: rgba(255, 184, 0, 0.45); }
+    .tag--diff-Very-hard { color: #ff6b66; border-color: rgba(225, 6, 0, 0.55); }
+
+    .vignette {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+    }
+
+    .q-image-wrap {
+      margin-bottom: 18px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-bright);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .q-image-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .q-image-fallback {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 18px;
+      border: 1px dashed var(--border-bright);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--bg-pit);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--border-bright);
+      background: var(--bg-elevated);
+    }
+
+    .option-btn.selected {
+      border-color: var(--telemetry-cyan);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-key {
+      background: var(--telemetry-cyan);
+      color: #090a0f;
+      border-color: var(--telemetry-cyan);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .lock-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Results Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      padding: 14px;
+    }
+
+    .kpi-card--score {
+      border-top: 3px solid var(--f1-red);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .chart-card {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+    }
+
+    .chart-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--telemetry-cyan);
+    }
+
+    /* Review Cards */
+    .review-card {
+      background: var(--bg-asphalt);
+      border: 2px solid var(--border-subtle);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .review-card.is-correct { border-left: 4px solid var(--sector-green); }
+    .review-card.is-wrong { border-left: 4px solid var(--f1-red); }
+    .review-card.is-unanswered { border-left: 4px solid var(--caution-amber); }
+
+    .review-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 8px;
+    }
+
+    .status-correct { background: rgba(0, 210, 106, 0.15); color: var(--sector-green); }
+    .status-wrong { background: rgba(225, 6, 0, 0.18); color: #ff6b66; }
+    .status-unanswered { background: rgba(255, 184, 0, 0.15); color: var(--caution-amber); }
+
+    .review-options {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .rev-opt {
+      padding: 10px 12px;
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+    }
+
+    .rev-opt.rev-correct {
+      border-color: var(--sector-green);
+      background: rgba(0, 210, 106, 0.08);
+    }
+
+    .rev-opt.rev-wrong {
+      border-color: var(--f1-red);
+      background: rgba(225, 6, 0, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      margin-left: 6px;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+    }
+
+    .badge-trap { color: var(--caution-amber); }
+    .badge-correct { color: var(--sector-green); }
+    .badge-yours { color: var(--telemetry-cyan); }
+
+    .analysis-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .analysis-box {
+      background: var(--bg-pit);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .analysis-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--telemetry-cyan);
+      margin-bottom: 4px;
+    }
+
+    .analysis-box.trap-box h4 { color: var(--caution-amber); }
+    .analysis-box.pearl-box h4 { color: var(--sector-green); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 10px 10px 48px; }
+      .panel { padding: 16px; }
+      .sector-track { gap: 2px; }
+      .topbar { padding: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #111111; }
+      .topbar-controls, .q-actions, .no-print { display: none !important; }
+      .panel, .review-card, .kpi-card, .chart-card, .analysis-box, .rev-opt {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #cccccc !important;
+        box-shadow: none !important;
+      }
+      .review-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="pixel-flag" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="brand-title">APEX PG // DAILY MOCK</div>
+          <div class="brand-sub" id="test-date-label">DATE: LOADING...</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span class="pill pill--accent" id="mode-pill">STANDBY</span>
+        <label for="archive-select" class="sr-only" style="position:absolute;left:-9999px;">Archive</label>
+        <select id="archive-select" class="archive-select" aria-label="Mock test archive">
+          <option value="">Archive (Loading...)</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="app-root">
+      <!-- Loading State -->
+      <section id="view-loading" class="panel">
+        <h1 class="hero-title">Initializing Telemetry...</h1>
+        <p class="hero-desc">Loading daily NEET PG mock examination payload.</p>
+      </section>
+
+      <!-- Error State -->
+      <section id="view-error" class="panel hidden">
+        <h1 class="hero-title">Telemetry Error</h1>
+        <p class="hero-desc" id="error-message">Unable to load examination data.</p>
+      </section>
+
+      <!-- Empty State -->
+      <section id="view-empty" class="panel hidden">
+        <h1 class="hero-title">No Questions Scheduled Today</h1>
+        <p class="hero-desc" id="empty-message">
+          The question bank currently has 0 questions available for today's mock test. Add validated questions to <code>bank/index.json</code> and run the daily build to populate this session.
+        </p>
+      </section>
+
+      <!-- Start / Briefing View -->
+      <section id="view-start" class="panel hidden">
+        <div class="panel-header">
+          <div>
+            <h1 class="hero-title">NEET PG Daily Grand Prix Mock</h1>
+            <p class="hero-desc" style="margin-bottom:0;">
+              High-yield clinical vignette simulation under strict examination telemetry.
+            </p>
+          </div>
+          <span class="pill" id="briefing-count-pill">15 QUESTIONS</span>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <div class="rule-label">Scoring</div>
+            <div class="rule-value">+4 / -1 / 0</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-label">Lap Timer</div>
+            <div class="rule-value">60s / Question</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-label">Navigation</div>
+            <div class="rule-value">Forward Only</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-label">Max Score</div>
+            <div class="rule-value" id="max-score-rule">60 Marks</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button id="btn-start-exam" class="btn btn-primary" type="button">Start Examination</button>
+          <button id="btn-view-saved" class="btn btn-secondary hidden" type="button">View Saved Results</button>
+        </div>
+      </section>
+
+      <!-- Active Exam View -->
+      <section id="view-exam" class="hidden">
+        <div class="telemetry-bar">
+          <div class="telemetry-top">
+            <div class="q-counter" id="q-counter">QUESTION 01 / 15</div>
+            <div class="timer-box" id="timer-box" aria-live="polite">
+              <span>LAP TIME</span>
+              <span id="timer-display">60s</span>
+            </div>
+          </div>
+          <div class="sector-track" id="sector-track" aria-label="Question progress"></div>
+          <div class="timer-bar-wrap">
+            <div class="timer-bar-fill" id="timer-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="vignette" id="q-vignette"></div>
+          <div class="q-image-wrap hidden" id="q-image-wrap"></div>
+          <div class="options-list" id="q-options" role="radiogroup" aria-label="Answer options"></div>
+
+          <div class="q-actions">
+            <span class="lock-note">No back navigation. Auto-submits at 00s.</span>
+            <button id="btn-next" class="btn btn-primary" type="button">Submit &amp; Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results & Review View -->
+      <section id="view-results" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h1 class="hero-title" style="margin-bottom:2px;">Post-Race Telemetry &amp; Analysis</h1>
+              <div class="brand-sub" id="results-subtitle">COMPLETED</div>
+            </div>
+            <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="btn-print" class="btn btn-secondary" type="button">Print Results</button>
+              <button id="btn-retake" class="btn btn-secondary" type="button">Retake Mock</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid"></div>
+          <div class="charts-grid" id="charts-grid"></div>
+          <div id="weak-topics-box" class="analysis-box" style="margin-bottom:8px;"></div>
+        </div>
+
+        <div id="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.__DAILY_TEST_DATA__ = {"date":"2026-12-21","generatedAt":"2026-12-21T06:05:11.533Z","totalExpected":15,"warning":null,"questions":[{"id":"q-0022","subject":"Medicine","topic":"Hypertrophic cardiomyopathy vs aortic stenosis murmur dynamics","difficulty":"Hard","stem":"A 22-year-old competitive runner is evaluated after an episode of exertional syncope. Cardiac auscultation reveals a harsh crescendo-decrescendo systolic murmur at the left lower sternal border that does not radiate to the carotids. Which bedside manoeuvre will characteristically INCREASE the intensity of this murmur?","image":null,"options":["Squatting from a standing position","Valsalva manoeuvre (strain phase)","Sustained isometric handgrip","Passive leg elevation while supine"],"answer":1,"trap":0,"key":"In hypertrophic obstructive cardiomyopathy (HOCM), reducing left ventricular preload (Valsalva strain, abrupt standing) narrows the LV outflow tract and increases murmur intensity.","why":["Squatting increases venous return (preload) and afterload, distending the LV cavity and DECREASING the HOCM murmur (whereas aortic stenosis murmur increases).",null,"Sustained isometric handgrip raises afterload (SVR), which opposes LV outflow and DECREASES the HOCM murmur.","Passive leg elevation increases venous return (preload), expanding LV volume and DECREASING the dynamic LVOT obstruction."],"pearl":"HOCM murmur is the classic exception: it INCREASES with decreased preload (Valsalva, standing) and DECREASES with increased preload/afterload (squatting, leg raise, handgrip)."},{"id":"q-0026","subject":"Medicine","topic":"Infective endocarditis Duke criteria and empiric therapy","difficulty":"Hard","stem":"A 38-year-old man who injects drugs intravenously presents with a 10-day history of high-grade fever, pleuritic chest pain, and productive cough. Chest radiograph shows multiple bilateral cavitary pulmonary nodules. Cardiac auscultation reveals a holosystolic murmur at the left lower sternal border that increases on inspiration (Carvallo sign). Which organism and valve are most commonly implicated?","image":null,"options":["Streptococcus viridans; mitral valve","Staphylococcus aureus; tricuspid valve","Enterococcus faecalis; aortic valve","Streptococcus gallolyticus; mitral valve"],"answer":1,"trap":0,"key":"Intravenous drug use predisposes to right-sided (tricuspid) infective endocarditis, most commonly caused by Staphylococcus aureus, presenting with septic pulmonary emboli and a Carvallo-positive murmur.","why":["Streptococcus viridans typically causes subacute endocarditis on previously damaged left-sided (mitral/aortic) valves following dental procedures.",null,"Enterococcus faecalis typically causes left-sided endocarditis in elderly men following genitourinary instrumentation.","Streptococcus gallolyticus (formerly S. bovis) is classically associated with left-sided endocarditis and underlying colorectal carcinoma."],"pearl":"IVDU + septic pulmonary emboli (cavitary lung nodules) + murmur louder on inspiration (Carvallo sign) = Tricuspid valve infective endocarditis due to Staphylococcus aureus."},{"id":"q-0046","subject":"Surgery","topic":"Acute pancreatitis Ranson/BISAP and necrosis","difficulty":"Hard","stem":"A 46-year-old man with gallstone-induced acute pancreatitis has persistent fever (38.9°C) and leukocytosis 18 days after admission. Contrast-enhanced CT of the abdomen reveals >40% pancreatic parenchymal necrosis with gas bubbles ('emphysematous pancreatitis') within the necrotic collection. He is haemodynamically stable on broad-spectrum carbapenems. What is the preferred modern management strategy?","image":null,"options":["Immediate open necrosectomy on the day of CT diagnosis","Step-up approach starting with percutaneous or endoscopic drainage, followed by minimally invasive debridement if needed","Prophylactic oral fluconazole and observation without drainage","Total pancreatectomy"],"answer":1,"trap":0,"key":"Gas bubbles within pancreatic necrosis indicate infected pancreatic necrosis; the standard of care (PANTER trial) is a 'step-up' approach (percutaneous/endoscopic drainage first) rather than immediate open necrosectomy.","why":["Early or immediate open necrosectomy carries significantly higher morbidity, new-onset multiorgan failure, and mortality than a minimally invasive step-up strategy.",null,"Infected pancreatic necrosis (gas on CT) cannot be cured by antibiotics/antifungals alone without source control (drainage/debridement).","Total pancreatectomy is never indicated for acute necrotizing pancreatitis and causes brittle diabetes and exocrine insufficiency."],"pearl":"Infected pancreatic necrosis (CT gas bubbles or FNA-proven): Step-up approach (delay intervention ~4 weeks if stable for walled-off necrosis -> percutaneous/EUS drainage -> VARD/endoscopic necrosectomy)."},{"id":"q-0027","subject":"Surgery","topic":"Acute cholecystitis Murphy sign and HIDA scan","difficulty":"Moderate","stem":"A 44-year-old woman presents with 24 hours of constant right upper quadrant pain, fever (38.3°C), and inspiratory arrest during deep palpation beneath the right costal margin. Ultrasound shows gallstones, gallbladder wall thickening (5 mm), and pericholecystic fluid, but the findings are considered equivocal by the admitting team. Which test is the gold standard for confirming acute calculous cholecystitis?","image":null,"options":["Endoscopic retrograde cholangiopancreatography (ERCP)","Cholescintigraphy (HIDA scan) showing non-visualization of the gallbladder","Serum amylase and lipase","Magnetic resonance cholangiopancreatography (MRCP)"],"answer":1,"trap":3,"key":"Although ultrasound is the initial test of choice, a HIDA scan (cholescintigraphy) showing failure of radiotracer to enter the gallbladder due to cystic duct obstruction is the most accurate (gold standard) diagnostic test for acute cholecystitis.","why":["ERCP is an invasive therapeutic procedure for choledocholithiasis or cholangitis, not for diagnosing uncomplicated acute cholecystitis.",null,"Serum amylase and lipase evaluate acute pancreatitis; mild elevations can occur in cholecystitis but are non-diagnostic.","MRCP is excellent for detecting common bile duct stones (choledocholithiasis) rather than cystic duct patency in acute cholecystitis."],"pearl":"Acute cholecystitis: Ultrasound = initial test of choice; HIDA scan (non-filling gallbladder at 60 min) = most sensitive/specific gold standard."},{"id":"q-0028","subject":"Obstetrics and Gynaecology","topic":"Placenta previa vs abruptio placentae","difficulty":"Hard","stem":"A 33-year-old G3P2 woman at 34 weeks of gestation presents with sudden-onset severe, continuous abdominal pain and dark-red vaginal bleeding. Her blood pressure is 162/104 mmHg, pulse is 118/min, and the uterus is tense, tender, and 'woody hard' on palpation with absent fetal heart sounds. Which complication is she at highest immediate risk of developing?","image":null,"options":["Placenta accreta spectrum","Disseminated intravascular coagulation (DIC)","Vasa previa rupture","Hyperemesis gravidarum"],"answer":1,"trap":0,"key":"Painful third-trimester bleeding with hypertension, a tense 'woody' tender uterus, and fetal demise indicates severe placental abruption, which releases tissue thromboplastin and rapidly triggers DIC.","why":["Placenta accreta spectrum is associated with painless placenta previa and prior caesarean scars, not acute painful abruption.",null,"Vasa previa presents with painless bleeding immediately after membrane rupture and rapid fetal bradycardia without a woody tender uterus.","Hyperemesis gravidarum occurs in the first trimester and is unrelated to third-trimester haemorrhage."],"pearl":"Placenta previa = Painless, bright-red bleeding, soft uterus, normal FHR; Abruptio placentae = Painful, dark blood, woody tender uterus, fetal distress/demise, high risk of DIC and Couvelaire uterus."},{"id":"q-0029","subject":"Preventive and Social Medicine","topic":"Vaccine cold chain and heat-sensitive vs freeze-sensitive vaccines","difficulty":"Moderate","stem":"During a routine cold-chain audit at a Primary Health Centre, the ice-lined refrigerator (ILR) temperature is recorded at -4°C overnight, freezing several vaccine vials. Which vaccine is MOST sensitive to freezing and should be subjected to the 'shake test' before discarding?","image":null,"options":["Oral polio vaccine (OPV)","Hepatitis B / Pentavalent (DPT-HepB-Hib) vaccine","Measles-Rubella (MR) lyophilized vaccine","BCG vaccine"],"answer":1,"trap":0,"key":"Adjuvanted subunit/toxoid vaccines (Hepatitis B, DPT, TT/Td, Pentavalent, IPV) are freeze-sensitive and lose potency when frozen; the shake test detects freeze damage.","why":["OPV is the most heat-sensitive vaccine and is safely stored at sub-zero temperatures (-20°C) in central stores.",null,"Measles/MR and BCG are live attenuated lyophilized vaccines that are heat-sensitive (once reconstituted) rather than freeze-sensitive.","BCG is freeze-dried and tolerant of freezing prior to reconstitution."],"pearl":"Most heat-sensitive = OPV; Most freeze-sensitive = Hepatitis B (and DPT/TT/Pentavalent). Shake test is used ONLY for freeze-sensitive adsorbed vaccines."},{"id":"q-0025","subject":"Pharmacology","topic":"Warfarin vs heparin monitoring and reversal","difficulty":"Hard","stem":"A 68-year-old man on warfarin for atrial fibrillation presents with an acute intracerebral haemorrhage on CT head. His INR is 4.8. What is the most rapid and effective regimen to reverse his coagulopathy?","image":null,"options":["Oral vitamin K1 alone","4-factor prothrombin complex concentrate (PCC) plus intravenous vitamin K1","Intravenous protamine sulphate","Fresh frozen plasma (FFP) alone without vitamin K"],"answer":1,"trap":3,"key":"Life-threatening warfarin bleeding (e.g., ICH) requires immediate 4-factor PCC (factors II, VII, IX, X) to normalize INR within minutes, plus IV vitamin K1 for sustained factor synthesis.","why":["Vitamin K1 alone takes 6–24 hours to stimulate hepatic synthesis of clotting factors and is far too slow for acute intracranial haemorrhage.",null,"Protamine sulphate reverses unfractionated heparin (and partially LMWH), not warfarin.","FFP requires ABO matching, thawing, and large volume infusion (risking volume overload) and is slower and less reliable than 4-factor PCC; without vitamin K, INR rebounds once transfused factors decay."],"pearl":"Major warfarin bleed = 4-factor PCC (immediate reversal) + IV Vitamin K1 (sustained reversal). Protamine = Heparin reversal; Idarucizumab = Dabigatran; Andexanet alfa = Apixaban/Rivaroxaban."},{"id":"q-0031","subject":"Pathology","topic":"Philadelphia chromosome CML vs leukemoid reaction","difficulty":"Hard","stem":"A 52-year-old man presents with fatigue, early satiety, and massive splenomegaly extending 10 cm below the left costal margin. Complete blood count shows WBC 118,000/mm3 with a full spectrum of myeloid precursors (myelocytes, metamyelocytes, bands, neutrophils) and basophilia (6%). Which finding reliably distinguishes this condition from a reactive leukemoid reaction?","image":null,"options":["High leukocyte alkaline phosphatase (LAP) score","Low leukocyte alkaline phosphatase (LAP) score and t(9;22)(q34;q11) BCR-ABL1","Toxic granulations and Döhle bodies in neutrophils","Absence of basophilia and eosinophilia"],"answer":1,"trap":0,"key":"Chronic myeloid leukaemia (CML) is characterized by t(9;22) BCR-ABL1 (Philadelphia chromosome), basophilia, and a LOW LAP score, whereas a leukemoid reaction has a HIGH LAP score.","why":["A high LAP score is seen in a reactive leukemoid reaction (and polycythaemia vera), NOT in CML where neoplastic neutrophils are deficient in alkaline phosphatase.",null,"Toxic granulations and Döhle bodies are reactive features of severe bacterial infection / leukemoid reaction.","Basophilia and eosinophilia are hallmark features of CML; their absence points toward a reactive leukemoid reaction."],"pearl":"CML = Low LAP score + basophilia + massive splenomegaly + t(9;22) BCR-ABL1; Leukemoid reaction = High LAP score + toxic granulations + Dohle bodies."},{"id":"q-0032","subject":"Paediatrics","topic":"Kawasaki disease diagnostic criteria and IVIG","difficulty":"Moderate","stem":"A 3-year-old boy presents with 6 days of high-grade unremitting fever, bilateral non-purulent bulbar conjunctivitis, strawberry tongue with cracked red lips, unilateral cervical lymphadenopathy (2 cm), and oedema of the hands and feet. What is the most appropriate treatment to prevent the most dreaded long-term complication?","image":null,"options":["Oral prednisolone monotherapy for 4 weeks","High-dose intravenous immunoglobulin (IVIG) plus high-dose oral aspirin","Intravenous ceftriaxone for 10 days","Intramuscular benzathine penicillin"],"answer":1,"trap":0,"key":"Kawasaki disease (fever >=5 days + >=4 CRASH criteria) is treated within 10 days of onset with IVIG (2 g/kg) and aspirin to prevent coronary artery aneurysms.","why":["Systemic corticosteroids alone are not first-line monotherapy and were historically associated with higher aneurysm rates unless added as adjuncts in IVIG-resistant cases.",null,"Kawasaki disease is a medium-vessel vasculitis, not a bacterial infection; antibiotics do not prevent coronary aneurysms.","Benzathine penicillin treats streptococcal pharyngitis / rheumatic fever prophylaxis, not Kawasaki disease."],"pearl":"Kawasaki disease = Fever >=5 days + CRASH (Conjunctivitis, Rash, Adenopathy, Strawberry tongue/lips, Hand-foot swelling). Treat with IVIG + Aspirin (rare paediatric indication where aspirin is used despite Reye risk)."},{"id":"q-0013","subject":"ENT","topic":"Otosclerosis Carhart notch audiogram","difficulty":"Hard","stem":"A 32-year-old woman presents with progressive bilateral conductive hearing loss that worsened during her second pregnancy. She hears speech better in noisy environments (paracusis Willisii). Otoscopy reveals normal tympanic membranes with a faint reddish hue over the promontory (Schwartze sign). Her pure-tone audiogram is shown. What is the characteristic audiometric finding at 2,000 Hz and the definitive surgical treatment?","image":{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTUwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjE1MCIgc3R5bGU9ImJhY2tncm91bmQ6IzExMTMxYTtib3JkZXI6MXB4IHNvbGlkICMzYzQzNTg7Ij4KICA8dGV4dCB4PSIxMiIgeT0iMTgiIGZpbGw9IiNhN2IwYzIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTAiPlB1cmUgVG9uZSBBdWRpb2dyYW06IFJpZ2h0IEVhcjwvdGV4dD4KICA8cG9seWxpbmUgcG9pbnRzPSI0MCw4NSA5NSw5NSAxNTAsOTUgMjA1LDg1IDI2MCw3NSAzMTUsNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UxMDYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBvbHlsaW5lIHBvaW50cz0iNDAsMzUgOTUsMzggMTUwLDQyIDIwNSw2OCAyNjAsNDAgMzE1LDM4IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGU1ZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+CiAgPHRleHQgeD0iMTIiIHk9IjE0MCIgZmlsbD0iI2UxMDYwMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5Ij5P4oCUTyBBaXIgQ29uZHVjdGlvbjwvdGV4dD4KICA8dGV4dCB4PSIxNDAiIHk9IjE0MCIgZmlsbD0iIzAwZTVmZiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5Ij5bLS1bIEJvbmUgQ29uZHVjdGlvbjwvdGV4dD4KPC9zdmc+","alt":"Pure-tone audiogram showing air-bone gap with a bone-conduction dip at 2,000 Hz."},"options":["Carhart notch; stapedotomy with prosthesis","4,000 Hz dip; cochlear implantation","Low-frequency sensorineural loss; endolymphatic sac decompression","Carhart notch; myringoplasty"],"answer":0,"trap":3,"key":"Otosclerosis produces a bone-conduction dip at 2,000 Hz (Carhart notch) due to stapes footplate fixation, treated definitively by stapedotomy.","why":[null,"A 4,000 Hz ('boilermaker') dip in both air and bone conduction is characteristic of noise-induced sensorineural hearing loss, not otosclerosis.","Fluctuating low-frequency sensorineural hearing loss with vertigo and tinnitus characterizes Meniere disease.","Myringoplasty repairs tympanic membrane perforations; in otosclerosis the tympanic membrane is intact and the pathology is stapes footplate fixation."],"pearl":"Carhart notch = 2,000 Hz bone-conduction dip in otosclerosis (disappears after successful stapedotomy); Noise-induced hearing loss = 4,000 Hz dip."},{"id":"q-0040","subject":"Orthopaedics","topic":"Scaphoid fracture avascular necrosis","difficulty":"Very hard","stem":"A 24-year-old footballer falls on an outstretched hand and presents with tenderness in the anatomical snuffbox and pain on axial loading of the thumb. Initial wrist radiographs are normal. Because the scaphoid's blood supply enters primarily distally via the dorsal carpal branch of the radial artery, which portion of the scaphoid is at highest risk for avascular necrosis if a waist fracture is missed?","image":null,"options":["Distal pole of the scaphoid","Proximal pole of the scaphoid","Scaphoid tubercle","Trapezium articulation"],"answer":1,"trap":0,"key":"The scaphoid receives retrograde (distal-to-proximal) blood supply from the radial artery; a waist fracture disrupts flow to the proximal pole, causing avascular necrosis (Preiser disease).","why":["The distal pole and tubercle receive direct vascular supply from the palmar and dorsal branches of the radial artery and rarely undergo AVN.",null,"The scaphoid tubercle is well-vascularized distally and typically heals reliably with immobilization.","The trapezium articulates with the distal scaphoid and is not the site of retrograde ischaemic necrosis."],"pearl":"Retrograde blood supply (distal -> proximal) puts the PROXIMAL pole at risk of AVN in Scaphoid fractures (and also in Talus neck fractures -> AVN of talar body!). Suspect scaphoid fracture with snuffbox tenderness even if initial X-ray is normal: immobilize in thumb spica and repeat X-ray/MRI."},{"id":"q-0017","subject":"Psychiatry","topic":"Neuroleptic malignant syndrome vs serotonin syndrome","difficulty":"Hard","stem":"A 31-year-old man with acute mania is started on intramuscular haloperidol. Three days later, he develops a temperature of 40.2°C, fluctuating blood pressure, profuse diaphoresis, mutism, and generalized 'lead-pipe' rigidity. Serum creatine kinase is 18,400 U/L. After discontinuing haloperidol and initiating aggressive IV hydration, which pharmacotherapy is most appropriate?","image":null,"options":["Cyproheptadine","Dantrolene and/or bromocriptine","Benztropine","Flumazenil"],"answer":1,"trap":0,"key":"Neuroleptic malignant syndrome (NMS) presents with fever, autonomic instability, 'lead-pipe' rigidity, and markedly elevated CK after dopamine receptor blockade; treatment is stopping the antipsychotic plus dantrolene/bromocriptine.","why":["Cyproheptadine (5-HT2 antagonist) is the antidote for serotonin syndrome, which is distinguished by hyperreflexia, inducible/spontaneous clonus, and mydriasis rather than lead-pipe rigidity.",null,"Benztropine treats acute dystonia and parkinsonism, not life-threatening NMS.","Flumazenil reverses benzodiazepine overdose and can precipitate seizures; it has no role in NMS."],"pearl":"NMS = Dopamine blockade -> 'Lead-pipe' rigidity + high CK -> Bromocriptine (D2 agonist) + Dantrolene; Serotonin syndrome = 5-HT excess -> Clonus + hyperreflexia -> Cyproheptadine."},{"id":"q-0041","subject":"Dermatology","topic":"Psoriasis Auspitz sign and Koebner phenomenon","difficulty":"Moderate","stem":"A 34-year-old man presents with well-demarcated erythematous plaques topped by silvery-white micaceous scales over his elbows, knees, and scalp. Gentle scraping of the scales produces pinpoint bleeding points (Auspitz sign). Histopathology of a plaque shows parakeratosis, regular acanthosis, Munro microabscesses, and suprapapillary thinning. Which pathological mechanism directly accounts for the Auspitz sign?","image":null,"options":["Subcorneal IgG deposition causing acantholysis","Thinning of the epidermis over elongated, dilated dermal papillae capillaries","Liquefactive degeneration of the basal cell layer","Eosinophilic spongiosis in the stratum spinosum"],"answer":1,"trap":2,"key":"Auspitz sign (pinpoint bleeding on scale removal in psoriasis) occurs because of suprapapillary epidermal thinning over dilated, tortuous dermal papillary capillaries.","why":["Subcorneal IgG acantholysis is seen in pemphigus foliaceus, which produces superficial crusted erosions rather than silvery plaques with Auspitz sign.",null,"Liquefactive degeneration of the basal layer (with Civatte bodies and band-like lymphocytic infiltrate) is characteristic of lichen planus, not psoriasis.","Eosinophilic spongiosis is seen in pemphigoid, allergic contact dermatitis, or arthropod reactions."],"pearl":"Psoriasis histopathology: Munro microabscesses (neutrophils in stratum corneum), Kogoj spongiform pustules, parakeratosis, and suprapapillary thinning (causes Auspitz sign)."},{"id":"q-0018","subject":"Anaesthesia","topic":"Malignant hyperthermia dantrolene","difficulty":"Moderate","stem":"Ten minutes after induction of general anaesthesia with sevoflurane and succinylcholine for an elective appendicectomy, a 19-year-old man develops masseter muscle rigidity, sinus tachycardia (HR 146/min), and a rapid rise in end-tidal CO2 from 36 to 68 mmHg despite increased minute ventilation. What is the single most important immediate pharmacological intervention?","image":null,"options":["Intravenous succinylcholine repeat dose","Intravenous dantrolene sodium","Intravenous atropine","Intravenous neostigmine"],"answer":1,"trap":2,"key":"Unexplained rapid rise in ETCO2 with masseter spasm and tachycardia after succinylcholine/volatile anaesthetics is malignant hyperthermia, treated immediately by stopping triggering agents and giving IV dantrolene.","why":["Succinylcholine is a classic trigger of malignant hyperthermia; repeating it would fatally worsen sarcoplasmic reticulum calcium release.",null,"Atropine worsens tachycardia and hyperthermia by blocking sweating and vagal tone.","Neostigmine reverses non-depolarizing neuromuscular blockers and has no effect on ryanodine receptor (RYR1)-mediated calcium release."],"pearl":"Earliest sign of malignant hyperthermia under anaesthesia = unexplained rise in ETCO2 (hypercapnia); definitive antidote = IV dantrolene (blocks RYR1 Ca2+ release)."},{"id":"q-0019","subject":"Radiology","topic":"Pneumoperitoneum Rigler sign and air under diaphragm","difficulty":"Moderate","stem":"A 55-year-old man with chronic NSAID use presents with sudden severe epigastric pain and board-like abdominal rigidity. He is haemodynamically stable but too ill to stand or sit upright for an erect chest radiograph. Which radiographic view is the most sensitive alternative to detect small amounts of free intraperitoneal air?","image":null,"options":["Supine anteroposterior abdominal radiograph","Left lateral decubitus abdominal radiograph","Right lateral decubitus abdominal radiograph","Prone pelvic radiograph"],"answer":1,"trap":2,"key":"When a patient cannot stand for an erect chest X-ray, a left lateral decubitus radiograph allows free air to rise over the right lobe of the liver (between liver and lateral abdominal wall), avoiding confusion with the gastric bubble.","why":["A supine radiograph is much less sensitive for small pneumoperitoneum, though large amounts may show Rigler's double-wall sign or falciform ligament sign.",null,"In a right lateral decubitus view, free air rises to the left flank where it can be confused with gas in the gastric fundus or splenic flexure.","Prone pelvic radiographs do not position the highest point of the peritoneal cavity over a homogeneous solid organ like the liver."],"pearl":"Pneumoperitoneum imaging: Erect chest X-ray (crescent under right hemidiaphragm) is first-line; if unable to stand, order a LEFT lateral decubitus view (air outlines the liver edge)."}]};
+    window.__ARCHIVE_LIST__ = [{"date":"2026-12-21","count":15},{"date":"2026-12-20","count":15},{"date":"2026-12-19","count":9},{"date":"2026-12-18","count":11},{"date":"2026-12-17","count":15},{"date":"2026-12-16","count":15},{"date":"2026-12-15","count":9},{"date":"2026-12-14","count":11},{"date":"2026-12-13","count":15},{"date":"2026-12-12","count":15}];
+    window.__BASE_PATH__ = "..";
+  </script>
+
+  <script>
+    (function () {
+      const QUESTION_TIME_SEC = 60;
+      const OPTION_KEYS = ["A", "B", "C", "D"];
+
+      const data = window.__DAILY_TEST_DATA__;
+      const archiveList = Array.isArray(window.__ARCHIVE_LIST__) ? window.__ARCHIVE_LIST__ : [];
+      const basePath = window.__BASE_PATH__ || ".";
+
+      const els = {
+        dateLabel: document.getElementById("test-date-label"),
+        modePill: document.getElementById("mode-pill"),
+        archiveSelect: document.getElementById("archive-select"),
+        viewLoading: document.getElementById("view-loading"),
+        viewError: document.getElementById("view-error"),
+        errorMessage: document.getElementById("error-message"),
+        viewEmpty: document.getElementById("view-empty"),
+        emptyMessage: document.getElementById("empty-message"),
+        viewStart: document.getElementById("view-start"),
+        briefingCountPill: document.getElementById("briefing-count-pill"),
+        maxScoreRule: document.getElementById("max-score-rule"),
+        btnStartExam: document.getElementById("btn-start-exam"),
+        btnViewSaved: document.getElementById("btn-view-saved"),
+        viewExam: document.getElementById("view-exam"),
+        qCounter: document.getElementById("q-counter"),
+        timerBox: document.getElementById("timer-box"),
+        timerDisplay: document.getElementById("timer-display"),
+        timerBarFill: document.getElementById("timer-bar-fill"),
+        sectorTrack: document.getElementById("sector-track"),
+        qMeta: document.getElementById("q-meta"),
+        qVignette: document.getElementById("q-vignette"),
+        qImageWrap: document.getElementById("q-image-wrap"),
+        qOptions: document.getElementById("q-options"),
+        btnNext: document.getElementById("btn-next"),
+        viewResults: document.getElementById("view-results"),
+        resultsSubtitle: document.getElementById("results-subtitle"),
+        kpiGrid: document.getElementById("kpi-grid"),
+        chartsGrid: document.getElementById("charts-grid"),
+        weakTopicsBox: document.getElementById("weak-topics-box"),
+        reviewList: document.getElementById("review-list"),
+        btnPrint: document.getElementById("btn-print"),
+        btnRetake: document.getElementById("btn-retake")
+      };
+
+      let state = {
+        currentIndex: 0,
+        selectedOption: null,
+        locked: false,
+        secondsLeft: QUESTION_TIME_SEC,
+        timerId: null,
+        questionStartTs: 0,
+        responses: [],
+        completed: false
+      };
+
+      function showOnly(section) {
+        [els.viewLoading, els.viewError, els.viewEmpty, els.viewStart, els.viewExam, els.viewResults].forEach((v) => {
+          v.classList.add("hidden");
+        });
+        section.classList.remove("hidden");
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function storageKey(dateStr) {
+        return "dailytest_attempt_" + dateStr;
+      }
+
+      function loadSavedAttempt(dateStr) {
+        try {
+          const raw = localStorage.getItem(storageKey(dateStr));
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.responses)) return null;
+          return parsed;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveAttempt(dateStr, payload) {
+        try {
+          localStorage.setItem(storageKey(dateStr), JSON.stringify(payload));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+
+      function populateArchive() {
+        els.archiveSelect.innerHTML = "";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = archiveList.length ? `Archive (${archiveList.length} tests)` : "Archive (0 tests)";
+        els.archiveSelect.appendChild(defaultOpt);
+
+        archiveList.forEach((entry) => {
+          const opt = document.createElement("option");
+          opt.value = `${basePath}/archive/${entry.date}.html`;
+          opt.textContent = `${entry.date} (${entry.count} Qs)`;
+          if (data && data.date === entry.date) {
+            opt.textContent += " • Current";
+          }
+          els.archiveSelect.appendChild(opt);
+        });
+
+        els.archiveSelect.addEventListener("change", (e) => {
+          const target = e.target.value;
+          if (target) {
+            window.location.href = target;
+          }
+        });
+      }
+
+      function resolveImageSrc(img) {
+        if (!img) return null;
+        const raw = typeof img === "string" ? img : img.src;
+        if (!raw) return null;
+        if (/^(https?:|data:|\/)/i.test(raw)) return raw;
+        return `${basePath}/${raw.replace(/^\.\//, "")}`;
+      }
+
+      function renderImageInto(container, img) {
+        container.innerHTML = "";
+        const src = resolveImageSrc(img);
+        if (!src) {
+          container.classList.add("hidden");
+          return;
+        }
+        container.classList.remove("hidden");
+        const imageEl = document.createElement("img");
+        imageEl.src = src;
+        imageEl.alt = (typeof img === "object" && img.alt) ? img.alt : "Clinical image";
+        imageEl.onerror = () => {
+          container.innerHTML = '<div class="q-image-fallback">Clinical image unavailable or failed to load.</div>';
+        };
+        container.appendChild(imageEl);
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function updateTimerUI() {
+        els.timerDisplay.textContent = `${String(state.secondsLeft).padStart(2, "0")}s`;
+        const pct = Math.max(0, Math.min(100, (state.secondsLeft / QUESTION_TIME_SEC) * 100));
+        els.timerBarFill.style.width = `${pct}%`;
+
+        els.timerBox.classList.remove("warning", "danger");
+        if (state.secondsLeft <= 10) {
+          els.timerBox.classList.add("danger");
+          els.timerBarFill.style.backgroundColor = "var(--f1-red)";
+        } else if (state.secondsLeft <= 25) {
+          els.timerBox.classList.add("warning");
+          els.timerBarFill.style.backgroundColor = "var(--caution-amber)";
+        } else {
+          els.timerBarFill.style.backgroundColor = "var(--sector-green)";
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.secondsLeft = QUESTION_TIME_SEC;
+        state.questionStartTs = Date.now();
+        updateTimerUI();
+
+        state.timerId = setInterval(() => {
+          if (state.locked) {
+            stopTimer();
+            return;
+          }
+          state.secondsLeft -= 1;
+          if (state.secondsLeft <= 0) {
+            state.secondsLeft = 0;
+            updateTimerUI();
+            submitCurrentQuestion(true);
+          } else {
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+
+      function renderSectorTrack() {
+        const total = data.questions.length;
+        els.sectorTrack.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
+        els.sectorTrack.innerHTML = "";
+        for (let i = 0; i < total; i++) {
+          const pip = document.createElement("div");
+          pip.className = "sector-pip";
+          if (i < state.currentIndex) pip.classList.add("done");
+          else if (i === state.currentIndex) pip.classList.add("active");
+          els.sectorTrack.appendChild(pip);
+        }
+      }
+
+      function renderQuestion() {
+        const q = data.questions[state.currentIndex];
+        const total = data.questions.length;
+        state.selectedOption = null;
+        state.locked = false;
+
+        els.modePill.textContent = "LIVE EXAM";
+        els.qCounter.textContent = `QUESTION ${String(state.currentIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        els.btnNext.textContent = state.currentIndex === total - 1 ? "Submit & Finish" : "Submit & Next";
+        els.btnNext.disabled = false;
+
+        renderSectorTrack();
+
+        els.qVignette.textContent = q.stem;
+        renderImageInto(els.qImageWrap, q.image);
+
+        els.qOptions.innerHTML = "";
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", "false");
+          btn.dataset.index = String(idx);
+          btn.innerHTML = `<span class="option-key">${OPTION_KEYS[idx]}</span><span>${escapeHtml(optText)}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.locked) return;
+            state.selectedOption = idx;
+            Array.from(els.qOptions.children).forEach((child, cIdx) => {
+              const isSel = cIdx === idx;
+              child.classList.toggle("selected", isSel);
+              child.setAttribute("aria-checked", isSel ? "true" : "false");
+            });
+          });
+          els.qOptions.appendChild(btn);
+        });
+
+        startTimer();
+      }
+
+      function submitCurrentQuestion(isTimeout) {
+        if (state.locked || state.completed) return;
+        state.locked = true;
+        stopTimer();
+
+        Array.from(els.qOptions.children).forEach((btn) => {
+          btn.disabled = true;
+        });
+        els.btnNext.disabled = true;
+
+        const q = data.questions[state.currentIndex];
+        const elapsedSec = Math.min(
+          QUESTION_TIME_SEC,
+          Math.max(1, Math.round((Date.now() - state.questionStartTs) / 1000))
+        );
+        const chosen = state.selectedOption;
+        let marks = 0;
+        let status = "unanswered";
+
+        if (chosen !== null && chosen !== undefined) {
+          if (chosen === q.answer) {
+            marks = 4;
+            status = "correct";
+          } else {
+            marks = -1;
+            status = "wrong";
+          }
+        }
+
+        state.responses.push({
+          id: q.id,
+          selected: chosen,
+          status,
+          marks,
+          timeSec: isTimeout ? QUESTION_TIME_SEC : elapsedSec,
+          timedOut: Boolean(isTimeout)
+        });
+
+        if (state.currentIndex < data.questions.length - 1) {
+          state.currentIndex += 1;
+          renderQuestion();
+        } else {
+          finishExam();
+        }
+      }
+
+      function finishExam() {
+        state.completed = true;
+        stopTimer();
+        const attempt = {
+          date: data.date,
+          completedAt: new Date().toISOString(),
+          responses: state.responses
+        };
+        saveAttempt(data.date, attempt);
+        renderResults(attempt);
+      }
+
+      function computeAnalytics(attempt) {
+        const questions = data.questions;
+        const responses = attempt.responses;
+        let score = 0;
+        let correct = 0;
+        let wrong = 0;
+        let unanswered = 0;
+        let totalTime = 0;
+
+        const bySubject = {};
+        const byDifficulty = {};
+        const byTopic = {};
+
+        questions.forEach((q, idx) => {
+          const r = responses[idx] || { selected: null, status: "unanswered", marks: 0, timeSec: 0 };
+          score += r.marks;
+          totalTime += r.timeSec || 0;
+          if (r.status === "correct") correct += 1;
+          else if (r.status === "wrong") wrong += 1;
+          else unanswered += 1;
+
+          if (!bySubject[q.subject]) bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, unanswered: 0, marks: 0 };
+          bySubject[q.subject].total += 1;
+          bySubject[q.subject][r.status] += 1;
+          bySubject[q.subject].marks += r.marks;
+
+          const diff = q.difficulty || "Moderate";
+          if (!byDifficulty[diff]) byDifficulty[diff] = { total: 0, correct: 0, wrong: 0, unanswered: 0, marks: 0 };
+          byDifficulty[diff].total += 1;
+          byDifficulty[diff][r.status] += 1;
+          byDifficulty[diff].marks += r.marks;
+
+          const topicKey = `${q.subject} • ${q.topic}`;
+          if (!byTopic[topicKey]) byTopic[topicKey] = { total: 0, missed: 0 };
+          byTopic[topicKey].total += 1;
+          if (r.status !== "correct") byTopic[topicKey].missed += 1;
+        });
+
+        const attempted = correct + wrong;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const maxScore = questions.length * 4;
+        const avgTime = questions.length > 0 ? (totalTime / questions.length).toFixed(1) : "0.0";
+
+        const weakTopics = Object.entries(byTopic)
+          .filter(([, v]) => v.missed > 0)
+          .sort((a, b) => b[1].missed - a[1].missed);
+
+        return {
+          score,
+          maxScore,
+          correct,
+          wrong,
+          unanswered,
+          attempted,
+          accuracy,
+          totalTime,
+          avgTime,
+          bySubject,
+          byDifficulty,
+          weakTopics
+        };
+      }
+
+      function renderDonutSvg(correct, wrong, unanswered) {
+        const total = Math.max(1, correct + wrong + unanswered);
+        const r = 42;
+        const c = 2 * Math.PI * r;
+        const lenC = (correct / total) * c;
+        const lenW = (wrong / total) * c;
+        const lenU = (unanswered / total) * c;
+
+        return `
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <svg width="112" height="112" viewBox="0 0 112 112" aria-label="Performance breakdown chart">
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#202430" stroke-width="14"></circle>
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#00d26a" stroke-width="14"
+                stroke-dasharray="${lenC} ${c}" stroke-dashoffset="0" transform="rotate(-90 56 56)"></circle>
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#e10600" stroke-width="14"
+                stroke-dasharray="${lenW} ${c}" stroke-dashoffset="${-lenC}" transform="rotate(-90 56 56)"></circle>
+              <circle cx="56" cy="56" r="${r}" fill="none" stroke="#ffb800" stroke-width="14"
+                stroke-dasharray="${lenU} ${c}" stroke-dashoffset="${-(lenC + lenW)}" transform="rotate(-90 56 56)"></circle>
+              <text x="56" y="60" text-anchor="middle" fill="#f4f6fa" font-family="monospace" font-size="14" font-weight="800">${total} Qs</text>
+            </svg>
+            <div style="font-family:var(--font-mono);font-size:0.78rem;display:grid;gap:6px;">
+              <div><span style="color:var(--sector-green);">■</span> Correct: ${correct} (+${correct * 4})</div>
+              <div><span style="color:#ff6b66;">■</span> Incorrect: ${wrong} (-${wrong})</div>
+              <div><span style="color:var(--caution-amber);">■</span> Unanswered: ${unanswered} (0)</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBreakdownBars(mapObj) {
+        return Object.entries(mapObj).map(([label, stats]) => {
+          const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+          return `
+            <div class="bar-row">
+              <div class="bar-row-head">
+                <span>${escapeHtml(label)}</span>
+                <span>${stats.correct}/${stats.total} (${pct}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderResults(attempt) {
+        els.modePill.textContent = "REVIEW MODE";
+        showOnly(els.viewResults);
+
+        const stats = computeAnalytics(attempt);
+        const mins = Math.floor(stats.totalTime / 60);
+        const secs = stats.totalTime % 60;
+        const timeFormatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+        els.resultsSubtitle.textContent = `DATE: ${data.date} • COMPLETED ${new Date(attempt.completedAt).toLocaleString()}`;
+
+        els.kpiGrid.innerHTML = `
+          <div class="kpi-card kpi-card--score">
+            <div class="kpi-label">Total Score</div>
+            <div class="kpi-val">${stats.score} / ${stats.maxScore}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Accuracy</div>
+            <div class="kpi-val">${stats.accuracy}%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Correct / Wrong / Skip</div>
+            <div class="kpi-val">${stats.correct} / ${stats.wrong} / ${stats.unanswered}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total / Avg Time</div>
+            <div class="kpi-val">${timeFormatted} <span style="font-size:0.85rem;color:var(--text-secondary);">(${stats.avgTime}s)</span></div>
+          </div>
+        `;
+
+        els.chartsGrid.innerHTML = `
+          <div class="chart-card">
+            <div class="chart-title">Performance Breakdown</div>
+            ${renderDonutSvg(stats.correct, stats.wrong, stats.unanswered)}
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Difficulty-Wise Performance</div>
+            ${renderBreakdownBars(stats.byDifficulty)}
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Subject-Wise Performance</div>
+            ${renderBreakdownBars(stats.bySubject)}
+          </div>
+        `;
+
+        if (stats.weakTopics.length) {
+          els.weakTopicsBox.innerHTML = `
+            <h4>Weak Topics &amp; Improvement Areas</h4>
+            <p>${stats.weakTopics.map(([topic, v]) => `${escapeHtml(topic)} (${v.missed}/${v.total} missed)`).join(" • ")}</p>
+          `;
+        } else {
+          els.weakTopicsBox.innerHTML = `
+            <h4>Weak Topics &amp; Improvement Areas</h4>
+            <p>Clean sweep — 100% accuracy across all tested topics.</p>
+          `;
+        }
+
+        els.reviewList.innerHTML = "";
+        data.questions.forEach((q, idx) => {
+          const r = attempt.responses[idx] || { selected: null, status: "unanswered", marks: 0, timeSec: 0 };
+          const card = document.createElement("article");
+          card.className = `review-card is-${r.status}`;
+
+          const statusLabel = r.status === "correct"
+            ? "+4 CORRECT"
+            : r.status === "wrong"
+              ? "-1 INCORRECT"
+              : "0 UNANSWERED";
+          const statusClass = r.status === "correct"
+            ? "status-correct"
+            : r.status === "wrong"
+              ? "status-wrong"
+              : "status-unanswered";
+
+          const whyArr = Array.isArray(q.why) ? q.why : (Array.isArray(q.explanations) ? q.explanations : []);
+          const keyText = q.key || q.keyPoint || "";
+          const trapText = q.trapReason || (Number.isInteger(q.trap) && whyArr[q.trap] ? whyArr[q.trap] : "Deliberate distractor.");
+
+          const optionsHtml = q.options.map((opt, oIdx) => {
+            const isAns = oIdx === q.answer;
+            const isSel = oIdx === r.selected;
+            const isTrap = oIdx === q.trap;
+            let cls = "rev-opt";
+            if (isAns) cls += " rev-correct";
+            else if (isSel) cls += " rev-wrong";
+
+            let badges = "";
+            if (isAns) badges += '<span class="badge badge-correct">Correct</span>';
+            if (isSel) badges += '<span class="badge badge-yours">Your Choice</span>';
+            if (isTrap) badges += '<span class="badge badge-trap">Trap Option</span>';
+
+            const wrongReason = (!isAns && whyArr[oIdx])
+              ? `<div style="margin-top:6px;font-size:0.84rem;color:var(--text-secondary);">Why wrong: ${escapeHtml(whyArr[oIdx])}</div>`
+              : "";
+
+            return `<div class="${cls}"><strong>${OPTION_KEYS[oIdx]}.</strong> ${escapeHtml(opt)} ${badges}${wrongReason}</div>`;
+          }).join("");
+
+          card.innerHTML = `
+            <div class="panel-header">
+              <div class="q-meta" style="margin-bottom:0;">
+                <span class="tag">Q${String(idx + 1).padStart(2, "0")}</span>
+                <span class="tag">${escapeHtml(q.subject)}</span>
+                <span class="tag">${escapeHtml(q.topic)}</span>
+                <span class="tag">${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="review-status ${statusClass}">${statusLabel} • ${r.timeSec}s</span>
+            </div>
+            <div class="vignette">${escapeHtml(q.stem)}</div>
+            <div class="q-image-wrap hidden" id="rev-img-${idx}"></div>
+            <div class="review-options">${optionsHtml}</div>
+            <div class="analysis-grid">
+              <div class="analysis-box">
+                <h4>Correct Answer Explanation</h4>
+                <p>${escapeHtml(q.correctExplanation || keyText || "See key learning point.")}</p>
+              </div>
+              <div class="analysis-box trap-box">
+                <h4>Trap Analysis (Option ${OPTION_KEYS[q.trap] || "?"})</h4>
+                <p>${escapeHtml(trapText)}</p>
+              </div>
+              <div class="analysis-box">
+                <h4>Key Learning Point</h4>
+                <p>${escapeHtml(keyText)}</p>
+              </div>
+              <div class="analysis-box pearl-box">
+                <h4>High-Yield Pearl</h4>
+                <p>${escapeHtml(q.pearl || "")}</p>
+              </div>
+            </div>
+          `;
+
+          els.reviewList.appendChild(card);
+          const revImgEl = card.querySelector(`#rev-img-${idx}`);
+          renderImageInto(revImgEl, q.image);
+        });
+      }
+
+      function startExam() {
+        state = {
+          currentIndex: 0,
+          selectedOption: null,
+          locked: false,
+          secondsLeft: QUESTION_TIME_SEC,
+          timerId: null,
+          questionStartTs: 0,
+          responses: [],
+          completed: false
+        };
+        showOnly(els.viewExam);
+        renderQuestion();
+      }
+
+      function init() {
+        populateArchive();
+
+        if (!data || typeof data !== "object") {
+          els.dateLabel.textContent = "DATE: UNAVAILABLE";
+          els.modePill.textContent = "ERROR";
+          els.errorMessage.textContent = "Daily mock-test payload is missing or invalid.";
+          showOnly(els.viewError);
+          return;
+        }
+
+        els.dateLabel.textContent = `DATE: ${data.date || "UNKNOWN"}`;
+
+        if (!Array.isArray(data.questions) || data.questions.length === 0) {
+          els.modePill.textContent = "EMPTY BANK";
+          if (data.warning) {
+            els.emptyMessage.textContent = data.warning;
+          }
+          showOnly(els.viewEmpty);
+          return;
+        }
+
+        const qCount = data.questions.length;
+        els.briefingCountPill.textContent = `${qCount} QUESTIONS`;
+        els.maxScoreRule.textContent = `${qCount * 4} Marks`;
+
+        const saved = loadSavedAttempt(data.date);
+        if (saved && saved.responses.length === qCount) {
+          els.btnViewSaved.classList.remove("hidden");
+          els.btnViewSaved.addEventListener("click", () => renderResults(saved));
+        }
+
+        els.btnStartExam.addEventListener("click", startExam);
+        els.btnNext.addEventListener("click", () => submitCurrentQuestion(false));
+        els.btnPrint.addEventListener("click", () => window.print());
+        els.btnRetake.addEventListener("click", startExam);
+
+        els.modePill.textContent = "BRIEFING";
+        showOnly(els.viewStart);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
